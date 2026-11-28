@@ -1,5 +1,4 @@
-﻿
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -73,11 +72,13 @@ public class ProjectsControllerTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
-    [Fact]
-    public async Task Post_Admin_ReturnsCreated()
+    [Theory]
+    [InlineData(AppRoles.Admin)]
+    [InlineData(AppRoles.Moderator)]
+    public async Task Post_AuthorizedRole_ReturnsCreated(string role)
     {
         // Arrange
-        using var client = await LoginAsAsync(AppRoles.Admin);
+        using var client = await LoginAsAsync(role);
         var newProject = NewProject("created");
 
         // Act
@@ -145,12 +146,14 @@ public class ProjectsControllerTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
-    [Fact]
-    public async Task Put_Admin_ReturnsNoContent()
+    [Theory]
+    [InlineData(AppRoles.Admin)]
+    [InlineData(AppRoles.Moderator)]
+    public async Task Put_AuthorizedRole_ReturnsNoContent(string role)
     {
         // Arrange
         var projectId = await AddTestProjectAsync();
-        using var client = await LoginAsAsync(AppRoles.Admin);
+        using var client = await LoginAsAsync(role);
 
         var updatedProject = new UpdateProjectDto
         {
@@ -238,12 +241,14 @@ public class ProjectsControllerTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
-    [Fact]
-    public async Task Delete_Admin_ReturnsNoContent()
+    [Theory]
+    [InlineData(AppRoles.Admin)]
+    [InlineData(AppRoles.Moderator)]
+    public async Task Delete_AuthorizedRole_ReturnsNoContent(string role)
     {
         // Arrange
         var projectId = await AddTestProjectAsync();
-        using var client = await LoginAsAsync(AppRoles.Admin);
+        using var client = await LoginAsAsync(role);
 
         // Act
         using var response = await client.DeleteAsync(
