@@ -10,6 +10,7 @@ Ontwikkeld voor Webprogrammeren Frameworks (WPFW) · HBO-ICT Software Engineerin
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=flat-square)
 ![Identity](https://img.shields.io/badge/ASP.NET%20Identity-Authenticatie%20en%20autorisatie-59636E?style=flat-square)
 ![Swagger](https://img.shields.io/badge/Swagger-API%20documentatie-85EA2D?style=flat-square&logo=swagger&logoColor=black)
+![Tests](https://img.shields.io/badge/xUnit-44%20tests%20geslaagd-228B22?style=flat-square)
 
 ---
 
@@ -21,23 +22,26 @@ Voor de database gebruik ik Microsoft SQL Server in combinatie met Entity Framew
 
 Voor opdracht 4 van WPFW heb ik ASP.NET Core Identity toegevoegd. Hiermee kunnen gebruikers een account aanmaken, inloggen en uitloggen. Ook heb ik autorisatie toegevoegd, zodat niet iedere gebruiker gegevens kan aanpassen.
 
+Ik gebruik drie gebruikersrollen: Bezoeker, Moderator en Admin. Iedereen kan projecten en blogposts bekijken. Alleen gebruikers met de rol Moderator of Admin mogen projecten en blogposts aanmaken, wijzigen en verwijderen.
+
 Daarnaast bevat de backend een afzonderlijk xUnit-testproject waarmee ik de API via HTTP test.
 
 ### Huidige status
 
-| Onderdeel                           | Status                |
-| ----------------------------------- | --------------------- |
-| CRUD voor projecten en blogposts    | Geïmplementeerd       |
-| Entity Framework Core en SQL Server | Geïmplementeerd       |
-| ASP.NET Core Identity               | Geïmplementeerd       |
-| Registratie, login en logout        | Geïmplementeerd       |
-| Cookie-authenticatie                | Geïmplementeerd       |
-| Rollen en autorisatie               | Geïmplementeerd       |
-| Invoervalidatie                     | Geïmplementeerd       |
-| xUnit-tests                         | 38 van 38 geslaagd    |
-| Code coverage                       | Gemeten en onderbouwd |
-| Blogreacties en moderatie           | Gepland               |
-| React-frontend                      | Nog niet gebouwd      |
+| Onderdeel                              | Status                    |
+| -------------------------------------- | ------------------------- |
+| CRUD voor projecten en blogposts       | Geïmplementeerd           |
+| Entity Framework Core en SQL Server    | Geïmplementeerd           |
+| ASP.NET Core Identity                  | Geïmplementeerd           |
+| Registratie, login en logout           | Geïmplementeerd           |
+| Cookie-authenticatie                   | Geïmplementeerd           |
+| Rollen en autorisatie                  | Geïmplementeerd           |
+| Schrijfrechten voor Moderator en Admin | Geïmplementeerd en getest |
+| Invoervalidatie                        | Geïmplementeerd           |
+| xUnit-tests                            | 44 van 44 geslaagd        |
+| Code coverage                          | Gemeten en onderbouwd     |
+| Blogreacties en moderatie              | Gepland                   |
+| React-frontend                         | Nog niet gebouwd          |
 
 ---
 
@@ -47,23 +51,23 @@ De API heeft endpoints voor projecten, blogposts en gebruikersaccounts.
 
 ### Projects
 
-| Methode  | Endpoint                    | Functie                | Toegang  |
-| -------- | --------------------------- | ---------------------- | -------- |
-| `GET`    | `/api/projects`             | Alle projecten ophalen | Openbaar |
-| `GET`    | `/api/projects/{projectId}` | Project ophalen        | Openbaar |
-| `POST`   | `/api/projects`             | Project aanmaken       | Admin    |
-| `PUT`    | `/api/projects/{projectId}` | Project wijzigen       | Admin    |
-| `DELETE` | `/api/projects/{projectId}` | Project verwijderen    | Admin    |
+| Methode  | Endpoint                    | Functie                | Toegang          |
+| -------- | --------------------------- | ---------------------- | ---------------- |
+| `GET`    | `/api/projects`             | Alle projecten ophalen | Openbaar         |
+| `GET`    | `/api/projects/{projectId}` | Project ophalen        | Openbaar         |
+| `POST`   | `/api/projects`             | Project aanmaken       | Moderator, Admin |
+| `PUT`    | `/api/projects/{projectId}` | Project wijzigen       | Moderator, Admin |
+| `DELETE` | `/api/projects/{projectId}` | Project verwijderen    | Moderator, Admin |
 
 ### Blogposts
 
-| Methode  | Endpoint                      | Functie                | Toegang  |
-| -------- | ----------------------------- | ---------------------- | -------- |
-| `GET`    | `/api/blogposts`              | Alle blogposts ophalen | Openbaar |
-| `GET`    | `/api/blogposts/{blogpostId}` | Blogpost ophalen       | Openbaar |
-| `POST`   | `/api/blogposts`              | Blogpost aanmaken      | Admin    |
-| `PUT`    | `/api/blogposts/{blogpostId}` | Blogpost wijzigen      | Admin    |
-| `DELETE` | `/api/blogposts/{blogpostId}` | Blogpost verwijderen   | Admin    |
+| Methode  | Endpoint                      | Functie                | Toegang          |
+| -------- | ----------------------------- | ---------------------- | ---------------- |
+| `GET`    | `/api/blogposts`              | Alle blogposts ophalen | Openbaar         |
+| `GET`    | `/api/blogposts/{blogpostId}` | Blogpost ophalen       | Openbaar         |
+| `POST`   | `/api/blogposts`              | Blogpost aanmaken      | Moderator, Admin |
+| `PUT`    | `/api/blogposts/{blogpostId}` | Blogpost wijzigen      | Moderator, Admin |
+| `DELETE` | `/api/blogposts/{blogpostId}` | Blogpost verwijderen   | Moderator, Admin |
 
 ### Authenticatie
 
@@ -148,8 +152,6 @@ PortfolioWPFWApi/
 │       ├── BlogpostControllerTests.cs
 │       └── Tests.csproj
 ├── frontend/
-├── Docs/
-│   └── AI_GEBRUIK.md
 ├── .gitignore
 └── README.md
 ```
@@ -188,7 +190,7 @@ Om het project lokaal te draaien heb je het volgende nodig:
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - Microsoft SQL Server
 - Git
-- JetBrains Rider of Visual Studio
+- JetBrains Rider, Visual Studio of Visual Studio Code
 - Entity Framework Core CLI
 
 SQL Server Management Studio (SSMS) kan worden gebruikt om de database te bekijken en gebruikersrollen aan te passen.
@@ -312,6 +314,8 @@ dotnet ef database update
 
 Controleer de migration voordat je deze toepast.
 
+Een wijziging aan een autorisatiepolicy vereist geen nieuwe migration, omdat hierbij de databasestructuur niet verandert.
+
 ---
 
 ## API starten
@@ -357,23 +361,27 @@ Voor het testen van de Identity-cookie gebruik ik het HTTPS-adres.
 
 Voor gebruikersbeheer gebruik ik ASP.NET Core Identity in combinatie met Entity Framework Core.
 
-De registratie- en loginroutes heb ik zelf toegevoegd in `AuthController`.
+De registratie- en loginroutes staan in `AuthController`.
 
 ### Gebruikersrollen
 
 Ik gebruik de volgende rollen voor mijn portfoliowebsite:
 
-| Rol         | Rechten                                                  |
-| ----------- | -------------------------------------------------------- |
-| `Bezoeker`  | Projecten en blogposts bekijken                          |
-| `Moderator` | Bedoeld voor het later beheren van blogreacties          |
-| `Admin`     | Projecten en blogposts aanmaken, wijzigen en verwijderen |
+| Rol         | Rechten                                                            |
+| ----------- | ------------------------------------------------------------------ |
+| `Bezoeker`  | Projecten en blogposts bekijken                                    |
+| `Moderator` | Projecten en blogposts bekijken, aanmaken, wijzigen en verwijderen |
+| `Admin`     | Projecten en blogposts bekijken, aanmaken, wijzigen en verwijderen |
 
 De rollen staan centraal in `Security/AppRole.cs`.
 
 Bij het opstarten controleert de API met `RoleManager` of deze rollen al in de database staan. Rollen die nog ontbreken, worden automatisch aangemaakt.
 
-De rol `Moderator` is voorbereid voor toekomstige functionaliteit. Er is nog geen moderatie-endpoint geïmplementeerd.
+De rollen Bezoeker en Moderator worden gebruikt als eigen benaming voor de rollen Gast en Editor uit opdracht 4.
+
+Moderator en Admin hebben op dit moment dezelfde rechten voor het beheren van projecten en blogposts.
+
+Voor het toekomstige modereren van blogreacties is een afzonderlijke autorisatiepolicy voorbereid. Er is nog geen moderatie-endpoint geïmplementeerd.
 
 ### Autorisatiepolicies
 
@@ -381,8 +389,20 @@ De autorisatiepolicies staan in `Security/AuthorizationPolicies.cs`.
 
 | Policy                | Rollen           | Gebruik                        |
 | --------------------- | ---------------- | ------------------------------ |
-| `CanManageContent`    | Admin            | Projecten en blogposts beheren |
+| `CanManageContent`    | Moderator, Admin | Projecten en blogposts beheren |
 | `CanModerateComments` | Moderator, Admin | Later blogreacties modereren   |
+
+De policies worden geconfigureerd in `Program.cs`:
+
+```csharp
+options.AddPolicy(AuthorizationPolicies.CanManageContent, policy =>
+    policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
+
+options.AddPolicy(AuthorizationPolicies.CanModerateComments, policy =>
+    policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
+```
+
+Bij `CanManageContent` moet een gebruiker minimaal één van de twee toegestane rollen hebben.
 
 De GET-routes zijn openbaar met `[AllowAnonymous]`.
 
@@ -393,6 +413,8 @@ Voor POST, PUT en DELETE gebruiken de controllers:
 ```
 
 Hierdoor worden de rechten door de API gecontroleerd. De frontend bepaalt dus niet zelf of een gebruiker toegang heeft.
+
+Doordat ik de rechten centraal in policies vastleg, hoef ik de controllers niet afzonderlijk aan te passen wanneer de toegestane rollen veranderen.
 
 ### Registreren
 
@@ -413,7 +435,7 @@ Bij registratie gebruikt de API `UserManager` om de gebruiker aan te maken.
 
 Iedere nieuwe gebruiker krijgt automatisch de rol `Bezoeker`. Via de registratieroute kunnen geen hogere rollen worden gekozen.
 
-Identity controleert of het e-mailadres geldig en uniek is en of het wachtwoord voldoet aan de ingestelde eisen.
+Het e-mailadres wordt gevalideerd via de registratie-DTO en Identity controleert onder andere of het e-mailadres uniek is en of het wachtwoord voldoet aan de ingestelde eisen.
 
 De minimale wachtwoordlengte is 12 tekens. Daarnaast gelden de overige wachtwoordregels van Identity.
 
@@ -437,6 +459,10 @@ De API gebruikt geen JWT-token voor deze login.
 
 Bij verkeerde inloggegevens geeft de API `401 Unauthorized` terug.
 
+Om herhaaldelijk proberen van verkeerde wachtwoorden te beperken, wordt gebruikgemaakt van de lockout-functionaliteit van Identity.
+
+Na vijf mislukte inlogpogingen kan het account tijdelijk voor 15 minuten worden geblokkeerd.
+
 ### Cookie-authenticatie
 
 De authenticatiecookie is als volgt ingesteld:
@@ -447,7 +473,7 @@ De authenticatiecookie is als volgt ingesteld:
 - Een geldigheidsduur van 8 uur.
 - Sliding expiration.
 
-Door `HttpOnly` is de cookie niet rechtstreeks uit te lezen via JavaScript. Door `SecurePolicy = Always` wordt de cookie alleen via HTTPS meegestuurd.
+Door `HttpOnly` is de cookie niet rechtstreeks uit te lezen via JavaScript. Met `SecurePolicy = Always` wordt de cookie ingesteld als Secure-cookie. Voor lokaal testen gebruik ik daarom HTTPS.
 
 De cookie wordt gebruikt om te herkennen welke gebruiker een verzoek uitvoert. Bij beveiligde endpoints controleert de API daarna of de gebruiker voldoende rechten heeft.
 
@@ -481,9 +507,9 @@ Na het uitloggen kan de gebruiker de beveiligde routes niet meer gebruiken zonde
 
 Nieuwe gebruikers krijgen standaard de rol `Bezoeker`.
 
-Om de schrijfrechten van de API te testen, kan ik een geregistreerd account handmatig de rol `Admin` geven via SQL Server Management Studio.
+Om de schrijfrechten van de API te testen, kan ik een geregistreerd account handmatig de rol `Moderator` of `Admin` geven via SQL Server Management Studio.
 
-Ook kan ik op dezelfde manier de rol `Moderator` toekennen. Hiervoor is geen aparte beheerroute gemaakt.
+Hiervoor is geen aparte beheerroute gemaakt.
 
 ### Werkwijze
 
@@ -495,6 +521,10 @@ Ook kan ik op dezelfde manier de rol `Moderator` toekennen. Hiervoor is geen apa
 6. Voer het SQL-script hieronder uit.
 7. Log uit en daarna opnieuw in met het testaccount.
 8. Controleer de rechten via Swagger.
+
+Voor het handmatig testen van de autorisatie gebruik ik afzonderlijke accounts voor Bezoeker, Moderator en Admin.
+
+Hierdoor kan ik de verschillende toegangsrechten controleren zonder telkens de rollen van hetzelfde account aan te passen.
 
 ### SQL-script
 
@@ -547,18 +577,32 @@ De bestaande Bezoeker-rol hoeft niet te worden verwijderd. Identity ondersteunt 
 
 **Belangrijk:** na het aanpassen van een rol moet de gebruiker opnieuw inloggen. De bestaande authenticatiecookie kan namelijk nog de oude rolgegevens bevatten.
 
+### Toegekende rollen controleren
+
+Met onderstaande query kunnen de gebruikers en hun rollen worden opgehaald:
+
+```sql
+SELECT
+    u.Email,
+    r.Name AS RoleName
+FROM dbo.AspNetUsers AS u
+JOIN dbo.AspNetUserRoles AS ur ON u.Id = ur.UserId
+JOIN dbo.AspNetRoles AS r ON ur.RoleId = r.Id
+ORDER BY u.Email;
+```
+
+De koppeltabel `AspNetUserRoles` bevat de relatie tussen een gebruiker en een rol.
+
 ### Toegangsrechten controleren
 
 | Gebruiker     | GET        | POST, PUT en DELETE |
 | ------------- | ---------- | ------------------- |
 | Niet ingelogd | Toegestaan | 401 Unauthorized    |
 | Bezoeker      | Toegestaan | 403 Forbidden       |
-| Moderator     | Toegestaan | 403 Forbidden       |
+| Moderator     | Toegestaan | Toegestaan          |
 | Admin         | Toegestaan | Toegestaan          |
 
 De backend controleert deze rechten met de ingestelde autorisatiepolicy.
-
-De Moderator-rol heeft op dit moment nog geen aparte beheerfunctie.
 
 ---
 
@@ -566,18 +610,42 @@ De Moderator-rol heeft op dit moment nog geen aparte beheerfunctie.
 
 Swagger kan worden gebruikt om de authenticatie en autorisatie handmatig te controleren.
 
-Een testvolgorde is:
+### Testvolgorde
 
 1. Open Swagger via HTTPS.
-2. Registreer een account met `POST /api/auth/register`.
-3. Log in via `POST /api/auth/login`.
-4. Controleer de aanmelding met `GET /api/auth/me`.
-5. Probeer als Bezoeker een project aan te maken.
-6. Controleer of de API `403 Forbidden` teruggeeft.
-7. Ken het account lokaal de Admin-rol toe.
-8. Log uit en opnieuw in.
-9. Probeer opnieuw een project aan te maken.
-10. Controleer of de API `201 Created` teruggeeft.
+2. Voer zonder aanmelding `GET /api/projects` uit.
+3. Controleer of de API `200 OK` teruggeeft.
+4. Registreer een account met `POST /api/auth/register`.
+5. Controleer of de registratie `201 Created` teruggeeft.
+6. Probeer zonder aanmelding een project aan te maken.
+7. Controleer of de API `401 Unauthorized` teruggeeft.
+8. Log in met het Bezoeker-account via `POST /api/auth/login`.
+9. Controleer de aanmelding met `GET /api/auth/me`.
+10. Probeer als Bezoeker een project of blogpost aan te maken.
+11. Controleer of de API `403 Forbidden` teruggeeft.
+12. Log uit.
+13. Log in met een account waaraan lokaal de Moderator-rol is toegekend.
+14. Probeer een project aan te maken en controleer of de API `201 Created` teruggeeft.
+15. Log uit.
+16. Log in met een account waaraan lokaal de Admin-rol is toegekend.
+17. Probeer een blogpost aan te maken en controleer of de API `201 Created` teruggeeft.
+
+### Handmatige testresultaten
+
+Op 28 november 2026 heb ik de authenticatie en autorisatie handmatig getest via Swagger.
+
+| Onderdeel                  | Endpoint                  | Statuscode       |
+| -------------------------- | ------------------------- | ---------------- |
+| Openbare GET               | `GET /api/projects`       | 200 OK           |
+| Registratie                | `POST /api/auth/register` | 201 Created      |
+| Login                      | `POST /api/auth/login`    | 200 OK           |
+| Anonieme schrijfactie      | `POST /api/projects`      | 401 Unauthorized |
+| Anonieme schrijfactie      | `POST /api/blogposts`     | 401 Unauthorized |
+| Schrijfactie als Bezoeker  | `POST /api/blogposts`     | 403 Forbidden    |
+| Schrijfactie als Moderator | `POST /api/projects`      | 201 Created      |
+| Schrijfactie als Admin     | `POST /api/blogposts`     | 201 Created      |
+
+De resultaten laten zien dat de backend onderscheid maakt tussen een gebruiker zonder aanmelding, een gebruiker met onvoldoende rechten en een gebruiker met schrijfrechten.
 
 Swagger kent zelf geen rollen toe. Identity bepaalt wie is ingelogd en de API controleert welke rechten deze gebruiker heeft.
 
@@ -609,35 +677,36 @@ Voor opdracht 4 heb ik een afzonderlijk xUnit-testproject toegevoegd aan dezelfd
 
 De tests staan in:
 
-`backend/Tests`
+[`backend/Tests`](backend/Tests)
 
 Ik gebruik `WebApplicationFactory` om de API via HTTP te testen. Hiermee worden niet alleen controller-methodes getest, maar ook routing, modelbinding, authenticatie en autorisatie.
 
 ### Testbestanden
 
-| Bestand                      | Testgevallen | Onderdeel                     |
-| ---------------------------- | -----------: | ----------------------------- |
-| `ProjectsControllerTests.cs` |           14 | Projects CRUD en autorisatie  |
-| `BlogpostControllerTests.cs` |           14 | Blogposts CRUD en autorisatie |
-| `AuthControllerTests.cs`     |           10 | Registratie, login en logout  |
-| **Totaal**                   |       **38** |                               |
+| Bestand                                                                | Testgevallen | Onderdeel                     |
+| ---------------------------------------------------------------------- | -----------: | ----------------------------- |
+| [ProjectsControllerTests.cs](backend/Tests/ProjectsControllerTests.cs) |           17 | Projects CRUD en autorisatie  |
+| [BlogpostControllerTests.cs](backend/Tests/BlogpostControllerTests.cs) |           17 | Blogposts CRUD en autorisatie |
+| [AuthControllerTests.cs](backend/Tests/AuthControllerTests.cs)         |           10 | Registratie, login en logout  |
+| **Totaal**                                                             |       **44** |                               |
 
 ### Testresultaten
 
 De tests zijn uitgevoerd met `dotnet test` op de solution.
 
-Het laatste testresultaat:
+Het laatste testresultaat van 28 november 2026:
 
-| Onderdeel           |    Resultaat |
-| ------------------- | -----------: |
-| Totaal aantal tests |           38 |
-| Geslaagd            |           38 |
-| Mislukt             |            0 |
-| Overgeslagen        |            0 |
-| Testduur            | 7,2 seconden |
-| Build               |     Geslaagd |
+| Onderdeel                 |     Resultaat |
+| ------------------------- | ------------: |
+| Totaal aantal tests       |            44 |
+| Geslaagd                  |            44 |
+| Mislukt                   |             0 |
+| Overgeslagen              |             0 |
+| Testduur                  |  8,6 seconden |
+| Totale build- en testduur | 10,6 seconden |
+| Build                     |      Geslaagd |
 
-Alle 38 tests zijn succesvol uitgevoerd.
+Alle 44 tests zijn succesvol uitgevoerd.
 
 ### Wat wordt getest?
 
@@ -646,9 +715,9 @@ De CRUD-tests controleren onder andere:
 - Beide GET-routes.
 - POST, PUT en DELETE.
 - Verzoeken met een onbekend ID.
-- Verzoeken zonder aanmelding.
-- Verzoeken met onvoldoende rechten.
-- Toegestane schrijfacties als Admin.
+- POST-, PUT- en DELETE-verzoeken zonder aanmelding.
+- POST-verzoeken als Bezoeker met onvoldoende rechten.
+- Toegestane schrijfacties als Moderator en Admin.
 - Ongeldige invoer bij POST en PUT.
 - Het opslaan van gegevens na POST.
 - Het aanpassen van gegevens na PUT.
@@ -656,7 +725,43 @@ De CRUD-tests controleren onder andere:
 
 Bij POST wordt het aangemaakte record opnieuw opgehaald met GET om te controleren of het is opgeslagen.
 
-De PUT- en DELETE-tests controleren ook het resultaat van de bewerking.
+Bij PUT wordt het gewijzigde record opnieuw opgehaald om te controleren of de gegevens daadwerkelijk zijn aangepast.
+
+Bij DELETE wordt het verwijderde record opnieuw opgevraagd. De API moet daarna `404 Not Found` teruggeven.
+
+### Testen van Moderator en Admin
+
+Voor het testen van de schrijfrechten gebruik ik geparametriseerde xUnit-tests.
+
+Dezelfde test wordt uitgevoerd voor de rol Moderator en de rol Admin.
+
+Hiervoor gebruik ik `[Theory]` in combinatie met `[InlineData]`:
+
+```csharp
+[Theory]
+[InlineData(AppRoles.Admin)]
+[InlineData(AppRoles.Moderator)]
+```
+
+De rol wordt als parameter meegegeven aan de testmethode en vervolgens gebruikt door de helper `LoginAsAsync`.
+
+Deze helper maakt een tijdelijke gebruiker aan met `UserManager`, kent de gekozen rol toe en logt vervolgens in via de echte loginroute van de API.
+
+De volgende testmethodes worden voor beide rollen uitgevoerd:
+
+| Testmethode                              | Admin          | Moderator      |
+| ---------------------------------------- | -------------- | -------------- |
+| `Post_AuthorizedRole_ReturnsCreated`     | 201 Created    | 201 Created    |
+| `Put_AuthorizedRole_ReturnsNoContent`    | 204 No Content | 204 No Content |
+| `Delete_AuthorizedRole_ReturnsNoContent` | 204 No Content | 204 No Content |
+
+Deze drie testmethodes staan zowel in de testklasse voor Projects als in de testklasse voor Blogposts.
+
+Door gebruik te maken van `[Theory]` hoef ik dezelfde testcode niet voor iedere rol opnieuw te schrijven.
+
+Hierdoor is het aantal testgevallen uitgebreid van 38 naar 44.
+
+### Authenticatietests
 
 De authenticatietests controleren:
 
@@ -667,6 +772,8 @@ De authenticatietests controleren:
 - Inloggen met een onbekende gebruiker.
 - `/me` met en zonder aanmelding.
 - Uitloggen en de toegang daarna.
+
+Bij een geslaagde registratie wordt ook gecontroleerd of de gebruiker daadwerkelijk bestaat en de standaardrol Bezoeker heeft gekregen.
 
 ### Arrange, Act en Assert
 
@@ -696,15 +803,33 @@ Stel deze in vanuit de map `backend/PortfolioWPFWApi`:
 dotnet user-secrets set "ConnectionStrings:TestConnection" "<JOUW_TEST_CONNECTIONSTRING>"
 ```
 
+De testconnectionstring moet verwijzen naar de database `PortfolioWPFW_Test`.
+
 De testdatabase moet vooraf bestaan en de benodigde EF Core-migrations bevatten.
 
-De `ApiWebApplicationFactory` gebruikt deze connectionstring in plaats van de normale databaseverbinding.
+De migrations kunnen worden toegepast op de testdatabase met:
+
+```powershell
+dotnet ef database update --connection "<JOUW_TEST_CONNECTIONSTRING>"
+```
+
+Gebruik hierbij de connectionstring van de testdatabase, niet die van de gewone ontwikkel-database.
+
+De `ApiWebApplicationFactory` gebruikt de testconnectionstring in plaats van de normale databaseverbinding.
 
 Er wordt gecontroleerd of de databasenaam daadwerkelijk `PortfolioWPFW_Test` is. Wanneer dit niet klopt, wordt de testconfiguratie gestopt.
 
 De tests maken eigen testgegevens aan en verwijderen deze na afloop.
 
+Voor testprojecten en testblogposts wordt een unieke prefix gebruikt. Ook worden tijdelijke gebruikersaccounts aangemaakt voor de authenticatie- en autorisatietests.
+
+Hierdoor kunnen de testgegevens na afloop worden herkend en verwijderd.
+
 ### Tests uitvoeren
+
+Stop eerst de handmatig gestarte API wanneer deze nog draait.
+
+De integratietests starten zelf een testomgeving via `WebApplicationFactory`. Het is daarom niet nodig om de API vooraf handmatig te starten.
 
 Voer vanuit de hoofdmap van de repository uit:
 
@@ -718,6 +843,12 @@ Wanneer je al in de map `backend` staat, gebruik je:
 dotnet test PortfolioWPFWApi.sln
 ```
 
+Wanneer je in de map `backend/PortfolioWPFWApi` staat, gebruik je:
+
+```powershell
+dotnet test ..\PortfolioWPFWApi.sln
+```
+
 De tests kunnen ook vanuit JetBrains Rider worden uitgevoerd.
 
 ---
@@ -726,19 +857,25 @@ De tests kunnen ook vanuit JetBrains Rider worden uitgevoerd.
 
 Voor het meten van de code coverage gebruik ik `coverlet.collector`.
 
-Na het uitvoeren van de 38 xUnit-tests heb ik een coverage-rapport gegenereerd met:
+Tijdens het uitvoeren van de 44 xUnit-tests heb ik een coverage-rapport gegenereerd.
+
+Vanuit de map `backend` kan dit met:
 
 ```powershell
 dotnet test PortfolioWPFWApi.sln --collect:"XPlat Code Coverage"
 ```
 
-Dit commando is uitgevoerd vanuit de map `backend`.
+Vanuit de map `backend/PortfolioWPFWApi` kan dit met:
+
+```powershell
+dotnet test ..\PortfolioWPFWApi.sln --collect:"XPlat Code Coverage"
+```
 
 Het rapport wordt opgeslagen onder `Tests/TestResults` als `coverage.cobertura.xml`.
 
 ### Coverlet / Cobertura
 
-De coverage-meting van de 38 tests geeft de volgende resultaten:
+De coverage-meting van 28 november 2026, uitgevoerd met 44 tests, geeft de volgende resultaten:
 
 | Onderdeel                               | Line coverage |
 | --------------------------------------- | ------------: |
@@ -752,6 +889,8 @@ De coverage-meting van de 38 tests geeft de volgende resultaten:
 | Program.cs                              |        89,55% |
 
 De totale branch coverage is **80,43%**.
+
+Hierbij zijn 37 van de 46 gemeten vertakkingen uitgevoerd.
 
 ### Onderbouwing van de coverage
 
@@ -778,13 +917,32 @@ Dit percentage is herberekend op basis van het Cobertura-rapport. Het is dus gee
 
 De controllers en services voor Projects en Blogposts hebben allemaal 100% line coverage.
 
-Dat betekent dat alle uitvoerbare regels in deze onderdelen tijdens de tests zijn geraakt. Het betekent niet automatisch dat iedere mogelijke invoer of situatie is getest. Daarom controleren de tests ook statuscodes, responsegegevens en het effect van CRUD-bewerkingen.
+Dat betekent dat alle uitvoerbare regels in deze onderdelen tijdens de tests zijn geraakt. Het betekent niet automatisch dat iedere mogelijke invoer of situatie is getest.
+
+Daarom controleren de tests ook statuscodes, responsegegevens en het effect van CRUD-bewerkingen.
+
+### Vergelijking van de coverage
+
+Na het toevoegen van de Moderator-tests is het aantal testgevallen uitgebreid van 38 naar 44.
+
+| Onderdeel                          | Eerdere meting | Laatste meting |
+| ---------------------------------- | -------------: | -------------: |
+| Aantal tests                       |             38 |             44 |
+| Totale line coverage               |         29,43% |         29,43% |
+| Line coverage exclusief migrations |         95,91% |         95,91% |
+| Branch coverage                    |         80,43% |         80,43% |
+
+De percentages zijn gelijk gebleven doordat de nieuwe Moderator-tests dezelfde controller- en servicelogica uitvoeren als de bestaande Admin-tests.
+
+De nieuwe tests controleren wel een extra autorisatiesituatie. Hierdoor wordt nu voor beide rollen automatisch gecontroleerd of POST, PUT en DELETE zijn toegestaan.
+
+Dit laat zien dat het toevoegen van extra tests niet altijd betekent dat het coveragepercentage stijgt. Tests kunnen ook nuttig zijn doordat ze verschillende gebruikersrollen en situaties controleren.
 
 ### JetBrains Rider Test Coverage
 
-Naast Coverlet heb ik de ingebouwde .NET Test Coverage van JetBrains Rider gebruikt.
+Naast Coverlet heb ik eerder de ingebouwde .NET Test Coverage van JetBrains Rider gebruikt.
 
-Rider geeft de volgende resultaten:
+Deze eerdere meting, uitgevoerd voordat de zes Moderator-testgevallen werden toegevoegd, gaf de volgende resultaten:
 
 | Onderdeel                     | Coverage |
 | ----------------------------- | -------: |
@@ -801,15 +959,21 @@ Rider geeft de volgende resultaten:
 
 De percentages van Rider zijn niet direct vergelijkbaar met die van Cobertura. Rider toont statement coverage en neemt in deze weergave ook het testproject mee. Cobertura rapporteert onder andere line coverage en branch coverage.
 
-Beide metingen laten zien dat de CRUD-functionaliteit goed wordt gedekt. De gegenereerde migrations hebben vooral invloed op het totale percentage.
+De meest recente coverage-meting is uitgevoerd met Coverlet en bevat alle 44 tests.
 
 ### Conclusie van de tests
 
-Alle 38 xUnit-tests zijn geslaagd.
+Alle 44 xUnit-tests zijn geslaagd.
 
 De tests controleren de CRUD-routes, authenticatie, autorisatie, ongeldige invoer en het effect van databasebewerkingen.
 
+Zowel Moderator als Admin worden getest op het aanmaken, wijzigen en verwijderen van projecten en blogposts.
+
+Daarnaast wordt gecontroleerd of anonieme gebruikers worden geweigerd bij schrijfacties en of een Bezoeker onvoldoende rechten heeft om een record aan te maken.
+
 Met de coverage-rapporten kan ik onderbouwen welke onderdelen van de API worden uitgevoerd tijdens de tests en waarom de totale coverage lager is dan de dekking van de controllers en services.
+
+De coverage geeft inzicht in welke code wordt uitgevoerd, maar is geen garantie dat alle mogelijke situaties zijn getest.
 
 ---
 
@@ -821,6 +985,7 @@ De volgende onderdelen kunnen nog worden toegevoegd:
 
 - Blogreacties met moderatiemogelijkheden.
 - Een beveiligde beheerroute voor het toekennen van rollen.
+- Aanvullende tests voor geweigerde PUT- en DELETE-verzoeken als Bezoeker.
 - Bescherming tegen CSRF-aanvallen bij cookie-gebaseerde schrijfacties.
 - De koppeling met de React-frontend.
 - Aanvullende CORS- en cookieconfiguratie wanneer de frontend vanaf een andere origin draait.
@@ -834,9 +999,9 @@ De huidige opdracht richt zich op de backend. De React-frontend en deployment zi
 
 ### Projectdocumentatie
 
-- [AI-gebruik en werkwijze](Docs/AI_GEBRUIK.md)
 - [GitHub-repository](https://github.com/TeunHSytrius/PortfolioWPFWApi)
 - [Portfoliowebsite](https://github.com/TeunHSytrius/TeunHSytrius.github.io)
+- [xUnit-testproject](backend/Tests)
 
 ### Technische documentatie
 
@@ -852,5 +1017,7 @@ De huidige opdracht richt zich op de backend. De React-frontend en deployment zi
 ---
 
 **PortfolioWPFWApi**
+
 HBO-ICT Software Engineering · De Haagse Hogeschool
+
 Webprogrammeren Frameworks (WPFW)
