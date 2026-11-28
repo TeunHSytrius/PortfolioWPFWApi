@@ -37,7 +37,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddAuthorization(options =>
 {
     options.AddPolicy(AuthorizationPolicies.CanManageContent, policy =>
-        policy.RequireRole(AppRoles.Admin));
+        policy.RequireRole(AppRoles.Moderator,AppRoles.Admin));
     options.AddPolicy(AuthorizationPolicies.CanModerateComments, policy =>
         policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
 });
