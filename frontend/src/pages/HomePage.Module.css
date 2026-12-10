@@ -1,0 +1,81 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 48px;
+  min-height: 400px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.intro {
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.intro h1 span {
+  color: var(--yellow);
+}
+
+.intro h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 24px;
+  background-color: var(--red);
+}
+
+.intro p {
+  margin-top: 24px;
+  font-size: 1.1rem;
+  max-width: 550px;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.portrait span {
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 140px;
+  border: 2px solid var(--yellow);
+  border-radius: 50%;
+  color: var(--yellow);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 0;
+  }
+
+  .portrait {
+    max-width: 240px;
+  }
+}
