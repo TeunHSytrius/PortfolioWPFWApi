@@ -1,0 +1,45 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 55vh;
+  max-width: 650px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.code {
+  color: var(--accent);
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.page p {
+  max-width: 520px;
+  line-height: 1.8;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.button:hover {
+  background-color: var(--accent-hover);
+  color: var(--bg);
+}

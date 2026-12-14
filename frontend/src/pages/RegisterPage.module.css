@@ -1,0 +1,98 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 0;
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 460px;
+  padding: 36px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-light);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.formContainer h1 {
+  margin: 14px 0;
+  font-size: 2.5rem;
+}
+
+.description {
+  margin-bottom: 30px;
+  line-height: 1.7;
+}
+
+.formContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input {
+  min-height: 46px;
+}
+
+.formContainer button {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.formContainer button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.error {
+  padding: 12px;
+  border-left: 3px solid var(--danger);
+  background-color: var(--surface);
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 28px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.back {
+  display: block;
+  margin-top: 28px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 500px) {
+  .formContainer {
+    padding: 24px;
+  }
+}
