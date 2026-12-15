@@ -25,7 +25,11 @@ function AboutPage() {
         </div>
 
         <div className={styles.portrait}>
-          <span>Eigen foto</span>
+          <img
+            src="/images/mezelf.webp"
+            alt="Teun Hanssen"
+            className={styles.portraitImage}
+          />
         </div>
       </section>
 
