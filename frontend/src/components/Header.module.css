@@ -47,13 +47,14 @@
   gap: 16px;
 }
 
-.accountLabel,
 .loading {
   color: var(--text-soft);
   font-size: 0.85rem;
 }
 
 .login,
+.accountLink,
+.adminLink,
 .account button {
   color: var(--accent);
   font-size: 0.9rem;
@@ -63,8 +64,14 @@
 }
 
 .login:hover,
+.accountLink:hover,
+.adminLink:hover,
 .account button:hover:not(:disabled) {
   color: var(--accent-hover);
+}
+
+.adminLink {
+  font-weight: 700;
 }
 
 .account button:disabled {
@@ -96,5 +103,6 @@
 
   .account {
     margin-left: auto;
+    gap: 12px;
   }
 }

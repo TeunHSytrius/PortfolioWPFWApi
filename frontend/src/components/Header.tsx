@@ -9,6 +9,9 @@ function Header() {
   const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
 
+  const canManageContent =
+    user?.roles.includes("Moderator") || user?.roles.includes("Admin");
+
   async function handleLogout() {
     setLoggingOut(true);
     setError("");
@@ -44,6 +47,12 @@ function Header() {
             <span className={styles.loading}>Laden...</span>
           ) : user ? (
             <>
+              {canManageContent && (
+                <Link to="/admin" className={styles.adminLink}>
+                  Beheer
+                </Link>
+              )}
+
               <Link to="/account" className={styles.accountLink}>
                 Account
               </Link>

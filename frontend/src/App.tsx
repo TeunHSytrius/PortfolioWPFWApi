@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { Routes, Route } from "react-router-dom";
+import { useAuth } from "./context/useAuth";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Seo from "./components/Seo";
@@ -11,8 +13,55 @@ import AboutPage from "./pages/AboutPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import AccountPage from "./pages/AccountPage";
+import AdminDashboardPage from "./pages/AdminDashboardPage";
+import AdminProjectsPage from "./pages/AdminProjectsPage";
+import AdminBlogpostsPage from "./pages/AdminBlogpostsPage";
+import AdminUsersPage from "./pages/AdminUsersPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import "./App.css";
+
+interface AdminGuardProps {
+  children: ReactNode;
+}
+
+function AdminGuard({ children }: AdminGuardProps) {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <p role="status">Toegang controleren...</p>;
+  }
+
+  if (!user) {
+    return <NotFoundPage />;
+  }
+
+  const canManageContent =
+    user.roles.includes("Moderator") || user.roles.includes("Admin");
+
+  if (!canManageContent) {
+    return <NotFoundPage />;
+  }
+
+  return <>{children}</>;
+}
+
+interface AdminOnlyGuardProps {
+  children: ReactNode;
+}
+
+function AdminOnlyGuard({ children }: AdminOnlyGuardProps) {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return <p role="status">Adminrechten controleren...</p>;
+  }
+
+  if (!user || !user.roles.includes("Admin")) {
+    return <NotFoundPage />;
+  }
+
+  return <>{children}</>;
+}
 
 function App() {
   return (
@@ -36,6 +85,42 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/account" element={<AccountPage />} />
+
+          <Route
+            path="/admin"
+            element={
+              <AdminGuard>
+                <AdminDashboardPage />
+              </AdminGuard>
+            }
+          />
+
+          <Route
+            path="/admin/projects"
+            element={
+              <AdminGuard>
+                <AdminProjectsPage />
+              </AdminGuard>
+            }
+          />
+
+          <Route
+            path="/admin/blogposts"
+            element={
+              <AdminGuard>
+                <AdminBlogpostsPage />
+              </AdminGuard>
+            }
+          />
+
+          <Route
+            path="/admin/users"
+            element={
+              <AdminOnlyGuard>
+                <AdminUsersPage />
+              </AdminOnlyGuard>
+            }
+          />
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

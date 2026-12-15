@@ -75,3 +75,9 @@ export function apiPut<T>(endpoint: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
 }
+
+export function apiDelete<T = void>(endpoint: string): Promise<T> {
+  return apiRequest<T>(endpoint, {
+    method: "DELETE",
+  });
+}
