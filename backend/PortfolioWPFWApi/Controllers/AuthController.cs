@@ -25,8 +25,7 @@ public class AuthController : ControllerBase
 
     [AllowAnonymous]
     [HttpPost("register")]
-    public async Task<IActionResult> Register(
-        RegisterReqDto request)
+    public async Task<IActionResult> Register(RegisterReqDto request)
     {
         var email = request.Email.Trim();
 
@@ -78,8 +77,7 @@ public class AuthController : ControllerBase
 
     [AllowAnonymous]
     [HttpPost("login")]
-    public async Task<IActionResult> Login(
-        LoginReqDto request)
+    public async Task<IActionResult> Login(LoginReqDto request)
     {
         var user = await _userManager.FindByEmailAsync(
             request.Email.Trim());
@@ -125,11 +123,96 @@ public class AuthController : ControllerBase
             return Unauthorized();
         }
 
+        var roles = await _userManager.GetRolesAsync(user);
+
         return Ok(new
         {
             UserId = user.Id,
             Email = user.Email,
-            UserName = user.UserName
+            UserName = user.UserName,
+            Roles = roles
+        });
+    }
+
+    [Authorize]
+    [HttpPut("me")]
+    public async Task<IActionResult> UpdateUserName(
+        UpdateUserNameReqDto request)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        var passwordValid = await _userManager.CheckPasswordAsync(
+            user,
+            request.CurrentPassword);
+
+        if (!passwordValid)
+        {
+            return BadRequest(new
+            {
+                Message = "Het huidige wachtwoord is onjuist."
+            });
+        }
+
+        user.UserName = request.UserName.Trim();
+
+        var result = await _userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(new
+            {
+                Errors = result.Errors.Select(
+                    error => error.Description)
+            });
+        }
+
+        await _signInManager.RefreshSignInAsync(user);
+
+        return Ok(new
+        {
+            Message = "Gebruikersnaam bijgewerkt.",
+            UserId = user.Id,
+            UserName = user.UserName,
+            Email = user.Email
+        });
+    }
+
+    [Authorize]
+    [HttpPost("change-password")]
+    public async Task<IActionResult> ChangePassword(
+        ChangePasswordReqDto request)
+    {
+        var user = await _userManager.GetUserAsync(User);
+
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        var result = await _userManager.ChangePasswordAsync(
+            user,
+            request.CurrentPassword,
+            request.NewPassword);
+
+        if (!result.Succeeded)
+        {
+            return BadRequest(new
+            {
+                Errors = result.Errors.Select(
+                    error => error.Description)
+            });
+        }
+
+        await _signInManager.RefreshSignInAsync(user);
+
+        return Ok(new
+        {
+            Message = "Wachtwoord succesvol gewijzigd."
         });
     }
 

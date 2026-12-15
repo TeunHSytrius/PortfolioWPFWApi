@@ -1,0 +1,90 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.backLink {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.header {
+  max-width: 800px;
+}
+
+.header > span {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.header h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.header > p {
+  max-width: 700px;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.tags span {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.tags span:not(:last-child)::after {
+  content: "·";
+  margin-left: 12px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 850px;
+}
+
+.details section {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.details h2 {
+  margin-bottom: 14px;
+  font-size: 1.6rem;
+}
+
+.details p {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.error h1 {
+  font-size: 2rem;
+}
+
+.error a {
+  color: var(--accent);
+}

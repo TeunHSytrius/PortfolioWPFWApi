@@ -1,0 +1,228 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.8fr);
+  align-items: center;
+  gap: 72px;
+  padding: 40px 0 24px;
+}
+
+.introText {
+  max-width: 650px;
+}
+
+.eyebrow,
+.sectionEyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.intro h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2.8rem, 5vw, 4.3rem);
+  letter-spacing: -1.5px;
+}
+
+.intro h1 span {
+  color: var(--accent);
+}
+
+.intro p {
+  max-width: 580px;
+  margin-bottom: 16px;
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.textLink {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.textLink:hover {
+  color: var(--accent-hover);
+}
+
+.portrait {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.portraitPlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 112px;
+  aspect-ratio: 1;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.portraitPlaceholder span {
+  color: var(--accent);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.current {
+  display: flex;
+  align-items: center;
+  padding: 24px 28px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-light);
+}
+
+.currentLabel {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.current h2 {
+  margin: 8px 0;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+}
+
+.current p {
+  font-size: 0.9rem;
+}
+
+.projects {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.sectionHeading h2,
+.interests h2 {
+  font-size: 2rem;
+}
+
+.sectionEyebrow {
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.personal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.interests p {
+  max-width: 480px;
+  margin-top: 16px;
+  line-height: 1.9;
+}
+
+.blog {
+  min-width: 0;
+}
+
+.blogList {
+  display: flex;
+  flex-direction: column;
+}
+
+.stateMessage {
+  padding: 20px 0;
+  color: var(--text-soft);
+}
+
+.error {
+  margin-top: 16px;
+  padding: 14px;
+  border-left: 3px solid var(--danger);
+  background-color: var(--surface);
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .home {
+    gap: 40px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 24px;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 9vw, 3.5rem);
+  }
+
+  .portrait {
+    max-width: 260px;
+    justify-self: start;
+  }
+
+  .personal {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sectionHeading h2,
+  .interests h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .current {
+    padding: 20px;
+  }
+
+  .current h2 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textLink {
+    transition: none;
+  }
+}

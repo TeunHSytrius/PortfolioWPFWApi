@@ -1,0 +1,24 @@
+namespace PortfolioWPFWApi.DTOs;
+
+public class AdminUserDto
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string? Email { get; set; }
+
+    public string? UserName { get; set; }
+
+    public List<string> Roles { get; set; } = new();
+
+    public bool EmailConfirmed { get; set; }
+
+    public bool IsLockedOut { get; set; }
+
+    public bool LockoutEnabled { get; set; }
+
+    public DateTimeOffset? LockoutEnd { get; set; }
+
+    public int AccessFailedCount { get; set; }
+
+    public bool IsCurrentUser { get; set; }
+}

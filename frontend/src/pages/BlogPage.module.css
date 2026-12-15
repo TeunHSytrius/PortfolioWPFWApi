@@ -1,0 +1,39 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.heading {
+  max-width: 700px;
+}
+
+.heading > span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.heading h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.heading p {
+  line-height: 1.8;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  padding: 16px;
+  border-left: 3px solid var(--danger);
+  background-color: var(--surface);
+  color: var(--danger);
+}
