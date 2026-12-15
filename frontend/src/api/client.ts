@@ -8,16 +8,50 @@ export class ApiError extends Error {
   }
 }
 
+async function getCsrfToken(signal?: AbortSignal): Promise<string> {
+  const response = await fetch("/api/security/csrf", {
+    method: "GET",
+    credentials: "include",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+    },
+    signal,
+  });
+
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      "Het CSRF-token kon niet worden opgehaald.",
+    );
+  }
+
+  const data = await response.json();
+
+  if (typeof data.token !== "string" || !data.token) {
+    throw new ApiError(500, "Ongeldig CSRF-token ontvangen.");
+  }
+
+  return data.token;
+}
+
 async function apiRequest<T>(
   endpoint: string,
   options: RequestInit,
 ): Promise<T> {
   const headers = new Headers(options.headers);
+  const method = (options.method ?? "GET").toUpperCase();
 
   headers.set("Accept", "application/json");
 
   if (options.body !== undefined) {
     headers.set("Content-Type", "application/json");
+  }
+
+  if (!["GET", "HEAD", "OPTIONS", "TRACE"].includes(method)) {
+    const csrfToken = await getCsrfToken(options.signal ?? undefined);
+
+    headers.set("X-CSRF-TOKEN", csrfToken);
   }
 
   const response = await fetch(endpoint, {

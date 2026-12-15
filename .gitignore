@@ -141,3 +141,7 @@ PublishProfiles/
 # *.sln / *.slnx
 # appsettings.json (without secrets)
 # README.md
+.env
+.env.*
+!.env.example
+certs/
