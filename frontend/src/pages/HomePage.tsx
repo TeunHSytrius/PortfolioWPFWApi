@@ -102,9 +102,11 @@ function HomePage() {
         </div>
 
         <div className={styles.portrait}>
-          <div className={styles.portraitPlaceholder}>
-            <span>TH</span>
-          </div>
+          <img
+            src="/images/mezelf.webp"
+            alt="Teun Hanssen"
+            className={styles.portraitImage}
+          />
         </div>
       </section>
 

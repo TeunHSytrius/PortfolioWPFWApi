@@ -1,549 +1,432 @@
+<div align="center">
+
 # PortfolioWPFWApi
 
-**Een ASP.NET Core REST API voor projecten en blogposts op mijn portfoliowebsite.**
+### Mijn portfolio. Mijn projecten. Mijn platform.
 
-Ontwikkeld voor Webprogrammeren Frameworks (WPFW) · HBO-ICT Software Engineering · De Haagse Hogeschool.
+Een full-stack portfoliowebsite met een eigen Content Management System.
 
-![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white)
-![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-Web%20API-512BD4?style=flat-square)
-![EF Core](https://img.shields.io/badge/EF%20Core-10.0.14-176BA0?style=flat-square)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-Database-CC2927?style=flat-square)
-![Identity](https://img.shields.io/badge/ASP.NET%20Identity-Authenticatie%20en%20autorisatie-59636E?style=flat-square)
-![Swagger](https://img.shields.io/badge/Swagger-API%20documentatie-85EA2D?style=flat-square&logo=swagger&logoColor=black)
-![Tests](https://img.shields.io/badge/xUnit-44%20tests%20geslaagd-228B22?style=flat-square)
+**React · TypeScript · ASP.NET Core · SQL Server**
+
+![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-CC2927?style=for-the-badge&logoColor=white)
+
+![Tests](https://img.shields.io/badge/Tests-44%2F44-2EA44F?style=flat-square)
+![ESLint](https://img.shields.io/badge/ESLint-Passed-2EA44F?style=flat-square)
+![Build](https://img.shields.io/badge/Build-Passed-2EA44F?style=flat-square)
+![Status](https://img.shields.io/badge/Status-In_development-E58A32?style=flat-square)
+
+[Over het project](#over-het-project) ·
+[Functionaliteiten](#functionaliteiten) ·
+[Architectuur](#architectuur) ·
+[Installatie](#installatie) ·
+[API](#api-documentatie) ·
+[Testen](#testen) ·
+[Roadmap](#roadmap)
+
+</div>
 
 ---
 
 ## Over het project
 
-Dit project is de backend van mijn portfoliowebsite. De API is gebouwd met ASP.NET Core Web API en beheert projecten en blogposts via REST-endpoints.
+PortfolioWPFWApi is mijn persoonlijke full-stack portfoliowebsite, ontwikkeld tijdens de module Webprogrammeren Frameworks (WPFW) van de opleiding HBO-ICT Software Engineering aan De Haagse Hogeschool.
 
-Voor de database gebruik ik Microsoft SQL Server in combinatie met Entity Framework Core. De API is opgebouwd uit controllers, services, DTO's en modellen.
+Het project is ontstaan vanuit mijn oorspronkelijke statische portfoliowebsite en is stapsgewijs uitgebreid naar een dynamische webapplicatie met een REST API, relationele database, gebruikersbeheer en een eigen CMS.
 
-Voor opdracht 4 van WPFW heb ik ASP.NET Core Identity toegevoegd. Hiermee kunnen gebruikers een account aanmaken, inloggen en uitloggen. Ook heb ik autorisatie toegevoegd, zodat niet iedere gebruiker gegevens kan aanpassen.
+Met deze applicatie kan ik mijn projecten en blogposts publiceren en beheren zonder de broncode van mijn website aan te passen.
 
-Ik gebruik drie gebruikersrollen: Bezoeker, Moderator en Admin. Iedereen kan projecten en blogposts bekijken. Alleen gebruikers met de rol Moderator of Admin mogen projecten en blogposts aanmaken, wijzigen en verwijderen.
+### Twee omgevingen, één applicatie
 
-Daarnaast bevat de backend een afzonderlijk xUnit-testproject waarmee ik de API via HTTP test.
+| Portfolio                    | Teun. Control                  |
+| ---------------------------- | ------------------------------ |
+| Publieke portfoliowebsite    | Beveiligde beheeromgeving      |
+| Projecten en blogposts       | Projecten- en blogpostsbeheer  |
+| Over mij                     | Accountsbeheer                 |
+| Registratie en authenticatie | Rollen en toegangsrechten      |
+| Dynamische detailpagina's    | Accountstatistieken en filters |
 
-### Huidige status
-
-| Onderdeel                              | Status                    |
-| -------------------------------------- | ------------------------- |
-| CRUD voor projecten en blogposts       | Geïmplementeerd           |
-| Entity Framework Core en SQL Server    | Geïmplementeerd           |
-| ASP.NET Core Identity                  | Geïmplementeerd           |
-| Registratie, login en logout           | Geïmplementeerd           |
-| Cookie-authenticatie                   | Geïmplementeerd           |
-| Rollen en autorisatie                  | Geïmplementeerd           |
-| Schrijfrechten voor Moderator en Admin | Geïmplementeerd en getest |
-| Invoervalidatie                        | Geïmplementeerd           |
-| xUnit-tests                            | 44 van 44 geslaagd        |
-| Code coverage                          | Gemeten en onderbouwd     |
-| Blogreacties en moderatie              | Gepland                   |
-| React-frontend                         | Nog niet gebouwd          |
+Beide omgevingen maken gebruik van dezelfde ASP.NET Core Web API en SQL Server-database.
 
 ---
 
-## API-endpoints
+## Functionaliteiten
 
-De API heeft endpoints voor projecten, blogposts en gebruikersaccounts.
+### Publieke website
 
-### Projects
+- Dynamisch projecten- en blogoverzicht.
+- Individuele project- en blogdetailpagina's.
+- Persoonlijke introductie en over mij-pagina.
+- Registratie, login en logout.
+- Persoonlijke accountpagina.
+- Responsieve gebruikersinterface.
+- Dynamische paginatitels en SEO-metadata.
+- Afhandeling van laadstatussen, lege resultaten en fouten.
 
-| Methode  | Endpoint                    | Functie                | Toegang          |
-| -------- | --------------------------- | ---------------------- | ---------------- |
-| `GET`    | `/api/projects`             | Alle projecten ophalen | Openbaar         |
-| `GET`    | `/api/projects/{projectId}` | Project ophalen        | Openbaar         |
-| `POST`   | `/api/projects`             | Project aanmaken       | Moderator, Admin |
-| `PUT`    | `/api/projects/{projectId}` | Project wijzigen       | Moderator, Admin |
-| `DELETE` | `/api/projects/{projectId}` | Project verwijderen    | Moderator, Admin |
+### Teun. Control
 
-### Blogposts
+Teun. Control is het Content Management System van mijn portfolio.
 
-| Methode  | Endpoint                      | Functie                | Toegang          |
-| -------- | ----------------------------- | ---------------------- | ---------------- |
-| `GET`    | `/api/blogposts`              | Alle blogposts ophalen | Openbaar         |
-| `GET`    | `/api/blogposts/{blogpostId}` | Blogpost ophalen       | Openbaar         |
-| `POST`   | `/api/blogposts`              | Blogpost aanmaken      | Moderator, Admin |
-| `PUT`    | `/api/blogposts/{blogpostId}` | Blogpost wijzigen      | Moderator, Admin |
-| `DELETE` | `/api/blogposts/{blogpostId}` | Blogpost verwijderen   | Moderator, Admin |
+| Module        | Functionaliteit                                         |
+| ------------- | ------------------------------------------------------- |
+| Dashboard     | Centraal overzicht van de beheeromgeving                |
+| Projecten     | Projecten aanmaken, bekijken, wijzigen en verwijderen   |
+| Blogposts     | Artikelen aanmaken, wijzigen, publiceren en verwijderen |
+| Accounts      | Gebruikers bekijken, zoeken, filteren en beheren        |
+| Rollen        | Bezoeker-, Moderator- en Admin-rechten toekennen        |
+| Accountstatus | Accounts blokkeren en deblokkeren                       |
+| Statistieken  | Aantallen accounts, Admins, Moderators en blokkeringen  |
 
-### Authenticatie
+Het CMS communiceert rechtstreeks met de API. Wijzigingen worden opgeslagen in SQL Server en zijn vervolgens beschikbaar op de publieke website.
 
-| Methode | Endpoint             | Functie                     | Toegang  |
-| ------- | -------------------- | --------------------------- | -------- |
-| `POST`  | `/api/auth/register` | Account aanmaken            | Openbaar |
-| `POST`  | `/api/auth/login`    | Inloggen                    | Openbaar |
-| `GET`   | `/api/auth/me`       | Ingelogde gebruiker ophalen | Ingelogd |
-| `POST`  | `/api/auth/logout`   | Uitloggen                   | Ingelogd |
+### Accountsbeheer
 
-### HTTP-statuscodes
+Het accountsbeheer bevat aanvullende informatie over geregistreerde gebruikers:
 
-De API gebruikt onder andere de volgende statuscodes:
+- Gebruikersnaam, e-mailadres en account-ID.
+- Toegewezen gebruikersrollen.
+- E-mailbevestigingsstatus.
+- Aantal mislukte inlogpogingen.
+- Lockout-instellingen en blokkeringstermijn.
 
-| Statuscode         | Betekenis                                                    |
-| ------------------ | ------------------------------------------------------------ |
-| `200 OK`           | Verzoek succesvol uitgevoerd                                 |
-| `201 Created`      | Nieuw account of record aangemaakt                           |
-| `204 No Content`   | Record gewijzigd of verwijderd, of gebruiker uitgelogd       |
-| `400 Bad Request`  | Ongeldige invoer                                             |
-| `401 Unauthorized` | Gebruiker is niet aangemeld of heeft ongeldige inloggegevens |
-| `403 Forbidden`    | Gebruiker heeft onvoldoende rechten                          |
-| `404 Not Found`    | Het opgevraagde record bestaat niet                          |
+Accounts kunnen worden gezocht op naam en e-mailadres en gefilterd op rol en accountstatus.
+
+Het eigen Admin-account en de laatste Admin worden beschermd tegen beheeracties waardoor de toegang tot het CMS verloren kan gaan.
+
+---
+
+## Technology stack
+
+| Frontend     | Backend               | Database & tooling           |
+| ------------ | --------------------- | ---------------------------- |
+| React 19     | C#                    | Microsoft SQL Server         |
+| TypeScript 6 | .NET 10               | Entity Framework Core        |
+| Vite 8       | ASP.NET Core Web API  | SQL Server Management Studio |
+| React Router | ASP.NET Core Identity | Git & GitHub                 |
+| CSS Modules  | Dependency Injection  | Swagger                      |
+| Fetch API    | xUnit                 | Coverlet                     |
+| ESLint       | WebApplicationFactory | JetBrains Rider & VS Code    |
+
+### Ontwerpkeuzes
+
+| Keuze                   | Onderbouwing                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| React en TypeScript     | Herbruikbare componenten en typeveilige gegevensuitwisseling                     |
+| CSS Modules             | Componentspecifieke styling zonder afhankelijkheid van een CSS-framework         |
+| Controllers en services | Scheiding tussen HTTP-afhandeling en CRUD-logica                                 |
+| DTO's                   | Scheiding tussen database-entiteiten en API-contracten                           |
+| SQL Server              | Relationele en persistente gegevensopslag                                        |
+| ASP.NET Core Identity   | Gebruikersbeheer, wachtwoordbeveiliging en rollen                                |
+| Cookie-authenticatie    | Integratie met Identity en browsergebaseerde authenticatie                       |
+| Gedeelde API-client     | Centrale HTTP-communicatie en foutafhandeling                                    |
+| Eén repository          | Frontend en backend gezamenlijk beheren met behoud van afzonderlijke applicaties |
+
+Ik heb bewust geen Bootstrap of Tailwind CSS gebruikt. De vormgeving is gebaseerd op mijn oorspronkelijke portfolio, met een donkere achtergrond, oranje accenten en eigen CSS.
 
 ---
 
 ## Architectuur
 
-Ik heb gekozen voor een gelaagde architectuur met controllers en services. Op deze manier zijn de verantwoordelijkheden binnen de API gescheiden.
+De applicatie bestaat uit drie hoofdonderdelen: de frontend, de backend en de database.
 
-De controllers verwerken HTTP-verzoeken en geven de juiste responses terug. De services bevatten de CRUD-logica en gebruiken Entity Framework Core om gegevens op te halen of aan te passen.
+```mermaid
+flowchart TD
+    U["Gebruiker"]
 
-Voor de communicatie tussen de API en de client gebruik ik DTO's. Hierdoor worden de database-entiteiten niet rechtstreeks teruggegeven.
+    subgraph Frontend["Frontend — React & TypeScript"]
+        P["Publiek portfolio"]
+        CMS["Teun. Control"]
+        AUTH["AuthContext"]
+        CLIENT["Gedeelde API-client"]
 
-```text
-Client / Swagger
-       |
-       v
-   Controllers          HTTP-verzoeken en responses
-       |
-       v
-     Services           CRUD-logica en DTO-mapping
-       |
-       v
-ApplicationDbContext    Entity Framework Core
-       |
-       v
-    SQL Server          Database
-```
+        P --> CLIENT
+        CMS --> CLIENT
+        AUTH --> CLIENT
+    end
 
-### Projectstructuur
+    subgraph Backend["Backend — ASP.NET Core"]
+        API["REST API / Controllers"]
+        SERVICE["Services"]
+        IDENTITY["ASP.NET Core Identity"]
+        EF["Entity Framework Core"]
 
-```text
-PortfolioWPFWApi/
-├── backend/
-│   ├── PortfolioWPFWApi.sln
-│   ├── PortfolioWPFWApi/
-│   │   ├── Controllers/
-│   │   │   ├── AuthController.cs
-│   │   │   ├── ProjectsController.cs
-│   │   │   └── BlogpostsController.cs
-│   │   ├── Services/
-│   │   │   ├── ProjectService.cs
-│   │   │   └── BlogpostService.cs
-│   │   ├── DTOs/
-│   │   ├── Models/
-│   │   ├── Data/
-│   │   │   └── ApplicationDbContext.cs
-│   │   ├── Security/
-│   │   │   ├── AppRole.cs
-│   │   │   └── AuthorizationPolicies.cs
-│   │   ├── Migrations/
-│   │   ├── Properties/
-│   │   │   └── launchSettings.json
-│   │   ├── Program.cs
-│   │   ├── appsettings.json
-│   │   └── PortfolioWPFWApi.csproj
-│   └── Tests/
-│       ├── ApiWebApplicationFactory.cs
-│       ├── AuthControllerTests.cs
-│       ├── ProjectsControllerTests.cs
-│       ├── BlogpostControllerTests.cs
-│       └── Tests.csproj
-├── frontend/
-├── .gitignore
-└── README.md
+        API --> SERVICE
+        API --> IDENTITY
+        SERVICE --> EF
+        IDENTITY --> EF
+    end
+
+    DB[("SQL Server")]
+
+    U --> P
+    U --> CMS
+    CLIENT <-->|"HTTP / JSON / Cookie"| API
+    EF <--> DB
 ```
 
 ### Verantwoordelijkheden
 
-| Onderdeel   | Verantwoordelijkheid                 |
-| ----------- | ------------------------------------ |
-| Controllers | HTTP-verzoeken verwerken             |
-| Services    | CRUD-functionaliteit uitvoeren       |
-| Models      | Database-entiteiten                  |
-| DTOs        | Gegevens versturen en ontvangen      |
-| Data        | Databasecontext en EF Core           |
-| Security    | Rollen en autorisatiepolicies        |
-| Program.cs  | Configuratie en dependency injection |
-| Tests       | Automatisch testen van de API        |
+| Laag        | Verantwoordelijkheid                                |
+| ----------- | --------------------------------------------------- |
+| Presentatie | Gebruikersinterface, navigatie en formulieren       |
+| API-client  | HTTP-verzoeken en verwerking van responses          |
+| Controllers | Routing, validatie, autorisatie en HTTP-statuscodes |
+| Services    | CRUD-logica en omzetting naar DTO's                 |
+| Identity    | Authenticatie, rollen en gebruikersbeheer           |
+| Data        | Databasecontext en databasebewerkingen              |
+| Database    | Persistente opslag                                  |
 
-### Performance
+<details>
+<summary><strong>Datastroom — GET /api/projects</strong></summary>
 
-Voor de databasebewerkingen gebruik ik asynchrone EF Core-methodes.
+<br>
 
-Bij GET-verzoeken gebruiken de services `AsNoTracking()`, omdat de opgehaalde gegevens niet worden aangepast.
+```mermaid
+sequenceDiagram
+    actor User as Gebruiker
+    participant React
+    participant Client as API-client
+    participant API as ProjectsController
+    participant Service as ProjectService
+    participant EF as DbContext
+    participant DB as SQL Server
 
-Ook gebruik ik dependency injection voor de services en de databasecontext.
+    User->>React: Open projectenpagina
+    React->>Client: Projecten ophalen
+    Client->>API: GET /api/projects
+    API->>Service: Projecten ophalen
+    Service->>EF: Asynchrone query
+    EF->>DB: SELECT
+    DB-->>EF: Projectgegevens
+    EF-->>Service: Entiteiten
+    Service-->>API: DTO's
+    API-->>Client: 200 OK + JSON
+    Client-->>React: Projectgegevens
+    React-->>User: Projecten weergeven
+```
 
-Op dit moment halen de lijst-endpoints alle records op. Pagination kan later worden toegevoegd wanneer dat nodig is.
+De React-pagina haalt de gegevens op via de gedeelde API-client. De controller roept de service aan, waarna Entity Framework Core de gegevens uit SQL Server ophaalt.
+
+De service zet de gegevens om naar DTO's. De API retourneert deze als JSON en React gebruikt de response om de gebruikersinterface op te bouwen.
+
+</details>
+
+<details>
+<summary><strong>Datastroom — POST /api/projects</strong></summary>
+
+<br>
+
+```mermaid
+sequenceDiagram
+    actor Admin
+    participant CMS as Teun. Control
+    participant Client as API-client
+    participant API as ASP.NET Core API
+    participant Service as ProjectService
+    participant DB as SQL Server
+
+    Admin->>CMS: Projectformulier invullen
+    CMS->>Client: Project aanmaken
+    Client->>API: POST /api/projects + cookie
+
+    Note over API: Authenticatie en autorisatie
+
+    alt Onvoldoende rechten
+        API-->>Client: 401 of 403
+        Client-->>CMS: Foutmelding
+    else Toegang toegestaan
+        Note over API: DTO-validatie
+        API->>Service: Project aanmaken
+        Service->>DB: Project opslaan
+        DB-->>Service: Opgeslagen project
+        Service-->>API: Project DTO
+        API-->>Client: 201 Created
+        Client-->>CMS: Nieuw project
+        CMS-->>Admin: Succesmelding
+    end
+```
+
+Bij schrijfacties controleert de backend eerst de authenticatie en autorisatie van de gebruiker.
+
+De gegevens worden gevalideerd voordat deze via de service in de database worden opgeslagen.
+
+De frontend verwerkt de response en toont een succesmelding of foutmelding.
+
+</details>
+
+<details>
+<summary><strong>Projectstructuur</strong></summary>
+
+<br>
+
+```text
+PortfolioWPFWApi/
+│
+├── backend/
+│   ├── PortfolioWPFWApi.sln
+│   │
+│   ├── PortfolioWPFWApi/
+│   │   ├── Controllers/
+│   │   ├── Services/
+│   │   ├── DTOs/
+│   │   ├── Models/
+│   │   ├── Data/
+│   │   ├── Security/
+│   │   ├── Migrations/
+│   │   ├── Properties/
+│   │   ├── Program.cs
+│   │   ├── appsettings.json
+│   │   └── PortfolioWPFWApi.csproj
+│   │
+│   └── Tests/
+│       ├── ApiWebApplicationFactory.cs
+│       ├── ProjectsControllerTests.cs
+│       ├── BlogpostControllerTests.cs
+│       ├── AuthControllerTests.cs
+│       └── Tests.csproj
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── types/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.tsx
+│   │
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.ts
+│   └── index.html
+│
+├── .gitignore
+└── README.md
+```
+
+</details>
 
 ---
 
-## Installatie en configuratie
+## Installatie
 
 ### Benodigdheden
 
-Om het project lokaal te draaien heb je het volgende nodig:
-
-- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
-- Microsoft SQL Server
 - Git
-- JetBrains Rider, Visual Studio of Visual Studio Code
+- .NET 10 SDK
+- Node.js met ondersteuning voor Vite 8
+- npm
+- Microsoft SQL Server
 - Entity Framework Core CLI
-
-SQL Server Management Studio (SSMS) kan worden gebruikt om de database te bekijken en gebruikersrollen aan te passen.
 
 ### 1. Repository clonen
 
-Clone de repository:
-
 ```powershell
 git clone https://github.com/TeunHSytrius/PortfolioWPFWApi.git
+cd PortfolioWPFWApi
+git switch opdr5
 ```
 
-Ga daarna naar het API-project:
+### 2. Backend configureren
 
 ```powershell
-cd PortfolioWPFWApi/backend/PortfolioWPFWApi
+dotnet restore backend/PortfolioWPFWApi.sln
+cd backend/PortfolioWPFWApi
 ```
 
-### 2. Dependencies installeren
-
-Herstel de NuGet-packages:
-
-```powershell
-dotnet restore
-```
-
-Controleer eventueel of het project compileert:
-
-```powershell
-dotnet build
-```
-
-### 3. Databaseverbinding instellen
-
-De API gebruikt SQL Server via Entity Framework Core.
-
-De connectionstring wordt opgehaald met:
-
-`ConnectionStrings:DefaultConnection`
-
-Ik gebruik .NET User Secrets om de lokale connectionstring buiten de repository te bewaren.
-
-Stel de connectionstring in vanuit de map `backend/PortfolioWPFWApi`:
+Configureer de databaseverbinding met .NET User Secrets:
 
 ```powershell
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<JOUW_CONNECTIONSTRING>"
 ```
 
-Vervang de placeholder door de connectionstring van je eigen SQL Server-database.
+> [!IMPORTANT]
+> Connectionstrings, wachtwoorden en andere gevoelige gegevens worden niet opgeslagen in de repository. User Secrets bewaart deze gegevens buiten de repository, maar versleutelt ze lokaal niet.
 
-In de connectionstring staan onder andere de servernaam, databasenaam en authenticatie-instellingen.
+### 3. Database initialiseren
 
-**Let op:** sla geen wachtwoorden, gevoelige connectionstrings of API-sleutels op in GitHub. User Secrets voorkomt dat deze gegevens in de repository staan, maar versleutelt ze lokaal niet.
-
-### 4. Entity Framework Core CLI installeren
-
-Als `dotnet ef` nog niet is geïnstalleerd:
+Installeer indien nodig de Entity Framework Core CLI:
 
 ```powershell
 dotnet tool install --global dotnet-ef --version 10.0.14
 ```
 
-Wanneer de tool al aanwezig is, kun je deze stap overslaan.
-
-### 5. Database aanmaken
-
-De repository bevat twee migrations:
-
-| Migration                      | Functie                                       |
-| ------------------------------ | --------------------------------------------- |
-| `20261104234333_InitialCreate` | Maakt de tabellen voor projecten en blogposts |
-| `20261105170748_AddIdentity`   | Voegt de Identity-tabellen toe                |
-
-Voer de migrations uit met:
+Voer de bestaande migrations uit:
 
 ```powershell
 dotnet ef database update
 ```
 
-Hiermee wordt de database aangemaakt of bijgewerkt.
+Hiermee worden de tabellen voor projecten, blogposts en ASP.NET Core Identity aangemaakt.
 
-Je kunt de beschikbare migrations controleren met:
-
-```powershell
-dotnet ef migrations list
-```
-
-### Databasestructuur
-
-De database bevat onder andere de volgende tabellen:
-
-```text
-PortfolioWPFW
-├── dbo.Projects
-├── dbo.Blogposts
-├── dbo.AspNetUsers
-├── dbo.AspNetRoles
-├── dbo.AspNetUserRoles
-├── dbo.AspNetUserClaims
-├── dbo.AspNetRoleClaims
-├── dbo.AspNetUserLogins
-├── dbo.AspNetUserTokens
-└── dbo.__EFMigrationsHistory
-```
-
-De Identity-tabellen worden gebruikt voor gebruikersaccounts, rollen en andere gegevens die Identity nodig heeft.
-
-### Nieuwe migrations
-
-Wanneer het datamodel verandert, kan een nieuwe migration worden aangemaakt:
-
-```powershell
-dotnet ef migrations add NaamVanMigration
-```
-
-Daarna kan de database worden bijgewerkt:
-
-```powershell
-dotnet ef database update
-```
-
-Controleer de migration voordat je deze toepast.
-
-Een wijziging aan een autorisatiepolicy vereist geen nieuwe migration, omdat hierbij de databasestructuur niet verandert.
-
----
-
-## API starten
-
-### HTTPS-certificaat
-
-Voor lokaal gebruik van HTTPS kun je het ontwikkelcertificaat vertrouwen:
+Vertrouw vervolgens het lokale HTTPS-certificaat:
 
 ```powershell
 dotnet dev-certs https --trust
 ```
 
-### Applicatie starten
+### 4. Backend starten
 
-Start de API vanuit de map `backend/PortfolioWPFWApi`:
+Voer vanuit de hoofdmap van de repository uit:
 
 ```powershell
-dotnet run --launch-profile https
+dotnet run --project backend/PortfolioWPFWApi/PortfolioWPFWApi.csproj --launch-profile https
 ```
 
-De adressen staan ingesteld in `Properties/launchSettings.json`.
+### 5. Frontend starten
 
-| Protocol | Adres                    |
-| -------- | ------------------------ |
-| HTTPS    | `https://localhost:7235` |
-| HTTP     | `http://localhost:5167`  |
+Open een tweede terminal vanuit de hoofdmap van de repository:
 
-### Swagger
-
-Tijdens development is Swagger beschikbaar op:
-
-**https://localhost:7235/swagger/index.html**
-
-Via Swagger kun je de endpoints bekijken en HTTP-verzoeken uitvoeren.
-
-Swagger is alleen ingeschakeld in de Development-omgeving.
-
-Voor het testen van de Identity-cookie gebruik ik het HTTPS-adres.
-
----
-
-## Authenticatie en autorisatie
-
-Voor gebruikersbeheer gebruik ik ASP.NET Core Identity in combinatie met Entity Framework Core.
-
-De registratie- en loginroutes staan in `AuthController`.
-
-### Gebruikersrollen
-
-Ik gebruik de volgende rollen voor mijn portfoliowebsite:
-
-| Rol         | Rechten                                                            |
-| ----------- | ------------------------------------------------------------------ |
-| `Bezoeker`  | Projecten en blogposts bekijken                                    |
-| `Moderator` | Projecten en blogposts bekijken, aanmaken, wijzigen en verwijderen |
-| `Admin`     | Projecten en blogposts bekijken, aanmaken, wijzigen en verwijderen |
-
-De rollen staan centraal in `Security/AppRole.cs`.
-
-Bij het opstarten controleert de API met `RoleManager` of deze rollen al in de database staan. Rollen die nog ontbreken, worden automatisch aangemaakt.
-
-De rollen Bezoeker en Moderator worden gebruikt als eigen benaming voor de rollen Gast en Editor uit opdracht 4.
-
-Moderator en Admin hebben op dit moment dezelfde rechten voor het beheren van projecten en blogposts.
-
-Voor het toekomstige modereren van blogreacties is een afzonderlijke autorisatiepolicy voorbereid. Er is nog geen moderatie-endpoint geïmplementeerd.
-
-### Autorisatiepolicies
-
-De autorisatiepolicies staan in `Security/AuthorizationPolicies.cs`.
-
-| Policy                | Rollen           | Gebruik                        |
-| --------------------- | ---------------- | ------------------------------ |
-| `CanManageContent`    | Moderator, Admin | Projecten en blogposts beheren |
-| `CanModerateComments` | Moderator, Admin | Later blogreacties modereren   |
-
-De policies worden geconfigureerd in `Program.cs`:
-
-```csharp
-options.AddPolicy(AuthorizationPolicies.CanManageContent, policy =>
-    policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
-
-options.AddPolicy(AuthorizationPolicies.CanModerateComments, policy =>
-    policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
+```powershell
+cd frontend
+npm ci
+npm run build
+npm run preview
 ```
 
-Bij `CanManageContent` moet een gebruiker minimaal één van de twee toegestane rollen hebben.
+### Lokale adressen
 
-De GET-routes zijn openbaar met `[AllowAnonymous]`.
+| Omgeving      | Adres                                                               |
+| ------------- | ------------------------------------------------------------------- |
+| Portfolio     | [localhost:4173](http://localhost:4173)                             |
+| Teun. Control | [localhost:4173/admin](http://localhost:4173/admin)                 |
+| HTTPS API     | [localhost:7235](https://localhost:7235)                            |
+| HTTP API      | [localhost:5167](http://localhost:5167)                             |
+| Swagger UI    | [localhost:7235/swagger](https://localhost:7235/swagger/index.html) |
 
-Voor POST, PUT en DELETE gebruiken de controllers:
+> [!NOTE]
+> De frontend en backend moeten tegelijkertijd draaien. Ik gebruik `npm run preview` om de gebouwde productieversie lokaal te controleren. Na wijzigingen in de frontend moet opnieuw `npm run build` worden uitgevoerd.
 
-```csharp
-[Authorize(Policy = AuthorizationPolicies.CanManageContent)]
-```
+<details>
+<summary><strong>Eerste Admin-account configureren</strong></summary>
 
-Hierdoor worden de rechten door de API gecontroleerd. De frontend bepaalt dus niet zelf of een gebruiker toegang heeft.
+<br>
 
-Doordat ik de rechten centraal in policies vastleg, hoef ik de controllers niet afzonderlijk aan te passen wanneer de toegestane rollen veranderen.
+Nieuwe accounts krijgen standaard de rol Bezoeker.
 
-### Registreren
+Bij een nieuwe lokale installatie moet daarom eerst één Admin-account worden ingericht.
 
-Een nieuw account kan worden aangemaakt via:
-
-`POST /api/auth/register`
-
-Voorbeeld van een request:
-
-```json
-{
-  "email": "test@example.com",
-  "password": "<EIGEN_STERK_WACHTWOORD>"
-}
-```
-
-Bij registratie gebruikt de API `UserManager` om de gebruiker aan te maken.
-
-Iedere nieuwe gebruiker krijgt automatisch de rol `Bezoeker`. Via de registratieroute kunnen geen hogere rollen worden gekozen.
-
-Het e-mailadres wordt gevalideerd via de registratie-DTO en Identity controleert onder andere of het e-mailadres uniek is en of het wachtwoord voldoet aan de ingestelde eisen.
-
-De minimale wachtwoordlengte is 12 tekens. Daarnaast gelden de overige wachtwoordregels van Identity.
-
-Bij een geslaagde registratie geeft de API `201 Created` terug.
-
-Na registratie moet de gebruiker nog apart inloggen.
-
-### Inloggen
-
-Inloggen gebeurt via:
-
-`POST /api/auth/login`
-
-Hierbij worden het e-mailadres en wachtwoord meegestuurd.
-
-De API gebruikt `SignInManager` om de inloggegevens te controleren.
-
-Na een geslaagde login wordt een authenticatiecookie teruggegeven. De browser kan deze cookie bij volgende verzoeken meesturen.
-
-De API gebruikt geen JWT-token voor deze login.
-
-Bij verkeerde inloggegevens geeft de API `401 Unauthorized` terug.
-
-Om herhaaldelijk proberen van verkeerde wachtwoorden te beperken, wordt gebruikgemaakt van de lockout-functionaliteit van Identity.
-
-Na vijf mislukte inlogpogingen kan het account tijdelijk voor 15 minuten worden geblokkeerd.
-
-### Cookie-authenticatie
-
-De authenticatiecookie is als volgt ingesteld:
-
-- `HttpOnly = true`
-- `SecurePolicy = Always`
-- `SameSite = Lax`
-- Een geldigheidsduur van 8 uur.
-- Sliding expiration.
-
-Door `HttpOnly` is de cookie niet rechtstreeks uit te lezen via JavaScript. Met `SecurePolicy = Always` wordt de cookie ingesteld als Secure-cookie. Voor lokaal testen gebruik ik daarom HTTPS.
-
-De cookie wordt gebruikt om te herkennen welke gebruiker een verzoek uitvoert. Bij beveiligde endpoints controleert de API daarna of de gebruiker voldoende rechten heeft.
-
-### Ingelogde gebruiker ophalen
-
-Met:
-
-`GET /api/auth/me`
-
-kan de ingelogde gebruiker zijn accountgegevens ophalen.
-
-De response bevat het gebruikers-ID, e-mailadres en de gebruikersnaam.
-
-Zonder geldige aanmelding geeft deze route `401 Unauthorized` terug.
-
-### Uitloggen
-
-Uitloggen gebeurt via:
-
-`POST /api/auth/logout`
-
-De API gebruikt `SignInManager.SignOutAsync()` om de gebruiker af te melden.
-
-Bij een geslaagde logout wordt `204 No Content` teruggegeven.
-
-Na het uitloggen kan de gebruiker de beveiligde routes niet meer gebruiken zonder opnieuw in te loggen.
-
----
-
-## Rollen lokaal toekennen
-
-Nieuwe gebruikers krijgen standaard de rol `Bezoeker`.
-
-Om de schrijfrechten van de API te testen, kan ik een geregistreerd account handmatig de rol `Moderator` of `Admin` geven via SQL Server Management Studio.
-
-Hiervoor is geen aparte beheerroute gemaakt.
-
-### Werkwijze
-
-1. Start de API zodat de rollen beschikbaar zijn.
-2. Registreer een testaccount via `/api/auth/register`.
+1. Start de backend en frontend.
+2. Registreer een eigen account.
 3. Open SQL Server Management Studio.
-4. Selecteer de lokale ontwikkel-database die door `DefaultConnection` wordt gebruikt.
-5. Controleer of je niet de testdatabase `PortfolioWPFW_Test` gebruikt.
-6. Voer het SQL-script hieronder uit.
-7. Log uit en daarna opnieuw in met het testaccount.
-8. Controleer de rechten via Swagger.
-
-Voor het handmatig testen van de autorisatie gebruik ik afzonderlijke accounts voor Bezoeker, Moderator en Admin.
-
-Hierdoor kan ik de verschillende toegangsrechten controleren zonder telkens de rollen van hetzelfde account aan te passen.
-
-### SQL-script
-
-Vervang het e-mailadres door dat van het geregistreerde account.
-
-Stel `@RoleName` in op `Admin` of `Moderator`, afhankelijk van de rol die je wilt toekennen.
+4. Selecteer de lokale portfoliodatabase.
+5. Voer het onderstaande script uit.
+6. Log uit en opnieuw in.
+7. Open Teun. Control.
 
 ```sql
 DECLARE @Email NVARCHAR(256) = N'test@example.com';
-DECLARE @RoleName NVARCHAR(256) = N'Admin';
-
 DECLARE @UserId NVARCHAR(450);
 DECLARE @RoleId NVARCHAR(450);
 
 IF DB_NAME() = N'PortfolioWPFW_Test'
     THROW 50000, 'Gebruik niet de testdatabase.', 1;
-
-IF @RoleName NOT IN (N'Admin', N'Moderator')
-    THROW 50000, 'Ongeldige rol voor lokale toekenning.', 1;
 
 SELECT @UserId = Id
 FROM dbo.AspNetUsers
@@ -551,7 +434,7 @@ WHERE NormalizedEmail = UPPER(@Email);
 
 SELECT @RoleId = Id
 FROM dbo.AspNetRoles
-WHERE NormalizedName = UPPER(@RoleName);
+WHERE NormalizedName = N'ADMIN';
 
 IF @UserId IS NULL OR @RoleId IS NULL
     THROW 50000, 'Gebruiker of rol niet gevonden.', 1;
@@ -569,17 +452,11 @@ BEGIN
 END;
 ```
 
-Het script zoekt de gebruiker en de gekozen rol op en koppelt deze aan elkaar.
+Vervang het voorbeeldadres door het e-mailadres van het eigen geregistreerde account.
 
-Als het account de rol al heeft, wordt deze niet opnieuw toegevoegd.
+Controleer vooraf of de juiste lokale database is geselecteerd.
 
-De bestaande Bezoeker-rol hoeft niet te worden verwijderd. Identity ondersteunt meerdere rollen per gebruiker.
-
-**Belangrijk:** na het aanpassen van een rol moet de gebruiker opnieuw inloggen. De bestaande authenticatiecookie kan namelijk nog de oude rolgegevens bevatten.
-
-### Toegekende rollen controleren
-
-Met onderstaande query kunnen de gebruikers en hun rollen worden opgehaald:
+De toegekende rollen kunnen worden gecontroleerd met:
 
 ```sql
 SELECT
@@ -591,151 +468,424 @@ JOIN dbo.AspNetRoles AS r ON ur.RoleId = r.Id
 ORDER BY u.Email;
 ```
 
-De koppeltabel `AspNetUserRoles` bevat de relatie tussen een gebruiker en een rol.
+Na het inrichten van het eerste Admin-account kunnen andere gebruikers via het CMS worden beheerd.
 
-### Toegangsrechten controleren
+</details>
 
-| Gebruiker     | GET        | POST, PUT en DELETE |
-| ------------- | ---------- | ------------------- |
-| Niet ingelogd | Toegestaan | 401 Unauthorized    |
-| Bezoeker      | Toegestaan | 403 Forbidden       |
-| Moderator     | Toegestaan | Toegestaan          |
-| Admin         | Toegestaan | Toegestaan          |
+<details>
+<summary><strong>Database en migrations</strong></summary>
 
-De backend controleert deze rechten met de ingestelde autorisatiepolicy.
+<br>
 
----
+De applicatie gebruikt Entity Framework Core voor database-interactie.
 
-## Testen met Swagger
+| Migration     | Verantwoordelijkheid                         |
+| ------------- | -------------------------------------------- |
+| InitialCreate | Tabellen voor projecten en blogposts         |
+| AddIdentity   | Tabellen voor gebruikers, rollen en Identity |
 
-Swagger kan worden gebruikt om de authenticatie en autorisatie handmatig te controleren.
+Beschikbare migrations bekijken:
 
-### Testvolgorde
+```powershell
+dotnet ef migrations list
+```
 
-1. Open Swagger via HTTPS.
-2. Voer zonder aanmelding `GET /api/projects` uit.
-3. Controleer of de API `200 OK` teruggeeft.
-4. Registreer een account met `POST /api/auth/register`.
-5. Controleer of de registratie `201 Created` teruggeeft.
-6. Probeer zonder aanmelding een project aan te maken.
-7. Controleer of de API `401 Unauthorized` teruggeeft.
-8. Log in met het Bezoeker-account via `POST /api/auth/login`.
-9. Controleer de aanmelding met `GET /api/auth/me`.
-10. Probeer als Bezoeker een project of blogpost aan te maken.
-11. Controleer of de API `403 Forbidden` teruggeeft.
-12. Log uit.
-13. Log in met een account waaraan lokaal de Moderator-rol is toegekend.
-14. Probeer een project aan te maken en controleer of de API `201 Created` teruggeeft.
-15. Log uit.
-16. Log in met een account waaraan lokaal de Admin-rol is toegekend.
-17. Probeer een blogpost aan te maken en controleer of de API `201 Created` teruggeeft.
+Een nieuwe migration aanmaken:
 
-### Handmatige testresultaten
+```powershell
+dotnet ef migrations add NaamVanMigration
+```
 
-Op 28 november 2026 heb ik de authenticatie en autorisatie handmatig getest via Swagger.
+De database bijwerken:
 
-| Onderdeel                  | Endpoint                  | Statuscode       |
-| -------------------------- | ------------------------- | ---------------- |
-| Openbare GET               | `GET /api/projects`       | 200 OK           |
-| Registratie                | `POST /api/auth/register` | 201 Created      |
-| Login                      | `POST /api/auth/login`    | 200 OK           |
-| Anonieme schrijfactie      | `POST /api/projects`      | 401 Unauthorized |
-| Anonieme schrijfactie      | `POST /api/blogposts`     | 401 Unauthorized |
-| Schrijfactie als Bezoeker  | `POST /api/blogposts`     | 403 Forbidden    |
-| Schrijfactie als Moderator | `POST /api/projects`      | 201 Created      |
-| Schrijfactie als Admin     | `POST /api/blogposts`     | 201 Created      |
+```powershell
+dotnet ef database update
+```
 
-De resultaten laten zien dat de backend onderscheid maakt tussen een gebruiker zonder aanmelding, een gebruiker met onvoldoende rechten en een gebruiker met schrijfrechten.
+Een wijziging aan de frontend of autorisatie vereist geen nieuwe migration zolang de databasestructuur niet verandert.
 
-Swagger kent zelf geen rollen toe. Identity bepaalt wie is ingelogd en de API controleert welke rechten deze gebruiker heeft.
-
-Bij gebruik van Swagger UI op dezelfde HTTPS-origin als de API kan de browser de authenticatiecookie automatisch meesturen.
-
-Met `GET /api/auth/me` kan worden gecontroleerd of de aanmelding daadwerkelijk is behouden.
-
-Wanneer de cookie niet wordt meegestuurd, kan de authenticatie ook met een HTTP-client zoals Postman worden getest.
+</details>
 
 ---
 
-## Invoervalidatie
+## API-documentatie
 
-Voor de invoer gebruikt de API aparte DTO's.
+De REST API gebruikt JSON voor gegevensuitwisseling en standaard HTTP-methodes voor CRUD-bewerkingen.
 
-Bij projecten is `Title` verplicht. Bij blogposts zijn `Title` en `Content` verplicht.
+De interactieve API-documentatie is beschikbaar via Swagger UI.
 
-Hiervoor gebruik ik de `[Required]`-annotatie op de Create- en Update-DTO's.
+### Projects
 
-De controllers gebruiken `[ApiController]`, waardoor ASP.NET Core ongeldige modelgegevens automatisch kan afwijzen met `400 Bad Request`.
+| Methode  | Endpoint                    | Toegang          |
+| -------- | --------------------------- | ---------------- |
+| `GET`    | `/api/projects`             | Openbaar         |
+| `GET`    | `/api/projects/{projectId}` | Openbaar         |
+| `POST`   | `/api/projects`             | Moderator, Admin |
+| `PUT`    | `/api/projects/{projectId}` | Moderator, Admin |
+| `DELETE` | `/api/projects/{projectId}` | Moderator, Admin |
 
-De tests controleren ook ongeldige JSON-invoer, zoals een verkeerd datatype voor een titel of een ongeldige datum bij een blogpost.
+### Blogposts
+
+| Methode  | Endpoint                      | Toegang          |
+| -------- | ----------------------------- | ---------------- |
+| `GET`    | `/api/blogposts`              | Openbaar         |
+| `GET`    | `/api/blogposts/{blogpostId}` | Openbaar         |
+| `POST`   | `/api/blogposts`              | Moderator, Admin |
+| `PUT`    | `/api/blogposts/{blogpostId}` | Moderator, Admin |
+| `DELETE` | `/api/blogposts/{blogpostId}` | Moderator, Admin |
+
+### Authenticatie
+
+| Methode | Endpoint             | Toegang  |
+| ------- | -------------------- | -------- |
+| `POST`  | `/api/auth/register` | Openbaar |
+| `POST`  | `/api/auth/login`    | Openbaar |
+| `GET`   | `/api/auth/me`       | Ingelogd |
+| `POST`  | `/api/auth/logout`   | Ingelogd |
+
+### Accountsbeheer
+
+| Methode | Endpoint                         | Toegang |
+| ------- | -------------------------------- | ------- |
+| `GET`   | `/api/admin/users`               | Admin   |
+| `PUT`   | `/api/admin/users/{userId}/role` | Admin   |
+
+De AdminUsersController bevat daarnaast endpoints voor het blokkeren, deblokkeren en verwijderen van accounts. De actuele routes zijn beschikbaar via Swagger.
+
+<details>
+<summary><strong>Datamodellen en JSON-voorbeelden</strong></summary>
+
+<br>
+
+### Project
+
+```json
+{
+  "id": 1,
+  "title": "PortfolioWPFWApi",
+  "description": "Een full-stack portfoliowebsite.",
+  "tags": ["C#", "ASP.NET Core", "React"],
+  "goal": "Een dynamische portfolio-applicatie ontwikkelen.",
+  "learned": "Frontend, backend en database integreren."
+}
+```
+
+### Blogpost
+
+```json
+{
+  "id": 1,
+  "title": "Mijn eerste full-stack applicatie",
+  "content": "Een artikel over de ontwikkeling van mijn portfolio.",
+  "publicationDate": "2026-12-15T00:00:00"
+}
+```
+
+De bovenstaande gegevens zijn voorbeelden van de API-contracten.
+
+Voor POST- en PUT-verzoeken worden afzonderlijke invoer-DTO's gebruikt zonder ID in de requestbody.
+
+### Registratie en login
+
+```json
+{
+  "email": "test@example.com",
+  "password": "<EIGEN_STERK_WACHTWOORD>"
+}
+```
+
+</details>
+
+<details>
+<summary><strong>HTTP-statuscodes en validatie</strong></summary>
+
+<br>
+
+| Statuscode         | Betekenis                          |
+| ------------------ | ---------------------------------- |
+| `200 OK`           | Gegevens succesvol opgehaald       |
+| `201 Created`      | Nieuw record of account aangemaakt |
+| `204 No Content`   | Actie succesvol uitgevoerd         |
+| `400 Bad Request`  | Ongeldige invoer                   |
+| `401 Unauthorized` | Geen geldige authenticatie         |
+| `403 Forbidden`    | Onvoldoende rechten                |
+| `404 Not Found`    | Record bestaat niet                |
+
+De API gebruikt afzonderlijke DTO's voor invoer en uitvoer.
+
+Bij projecten is de titel verplicht. Bij blogposts zijn de titel en inhoud verplicht.
+
+De controllers gebruiken `[ApiController]`, waardoor ongeldige modelgegevens automatisch kunnen worden afgewezen.
+
+Frontendvalidatie geeft de gebruiker eerder feedback, maar vervangt de backendvalidatie niet.
+
+</details>
 
 ---
 
-## Geautomatiseerde tests
+## Authenticatie & beveiliging
 
-Voor opdracht 4 heb ik een afzonderlijk xUnit-testproject toegevoegd aan dezelfde solution.
+De applicatie gebruikt ASP.NET Core Identity met cookie-authenticatie.
 
-De tests staan in:
+Gebruikersgegevens, wachtwoordhashes, rollen en accountstatussen worden beheerd via Identity en opgeslagen in SQL Server.
 
-[`backend/Tests`](backend/Tests)
+### Gebruikersrollen
 
-Ik gebruik `WebApplicationFactory` om de API via HTTP te testen. Hiermee worden niet alleen controller-methodes getest, maar ook routing, modelbinding, authenticatie en autorisatie.
+| Functionaliteit      | Anoniem | Bezoeker | Moderator | Admin |
+| -------------------- | :-----: | :------: | :-------: | :---: |
+| Publieke website     |    ✓    |    ✓     |     ✓     |   ✓   |
+| Projecten bekijken   |    ✓    |    ✓     |     ✓     |   ✓   |
+| Blogposts bekijken   |    ✓    |    ✓     |     ✓     |   ✓   |
+| Eigen account        |    —    |    ✓     |     ✓     |   ✓   |
+| CMS-dashboard        |    —    |    —     |     ✓     |   ✓   |
+| Projecten beheren    |    —    |    —     |     ✓     |   ✓   |
+| Blogposts beheren    |    —    |    —     |     ✓     |   ✓   |
+| Accounts beheren     |    —    |    —     |     —     |   ✓   |
+| Rollen wijzigen      |    —    |    —     |     —     |   ✓   |
+| Accounts blokkeren   |    —    |    —     |     —     |   ✓   |
+| Accounts verwijderen |    —    |    —     |     —     |   ✓   |
 
-### Testbestanden
+De rollen Bezoeker en Moderator zijn mijn eigen benamingen voor Gast en Editor uit de opdracht.
 
-| Bestand                                                                | Testgevallen | Onderdeel                     |
-| ---------------------------------------------------------------------- | -----------: | ----------------------------- |
-| [ProjectsControllerTests.cs](backend/Tests/ProjectsControllerTests.cs) |           17 | Projects CRUD en autorisatie  |
-| [BlogpostControllerTests.cs](backend/Tests/BlogpostControllerTests.cs) |           17 | Blogposts CRUD en autorisatie |
-| [AuthControllerTests.cs](backend/Tests/AuthControllerTests.cs)         |           10 | Registratie, login en logout  |
-| **Totaal**                                                             |       **44** |                               |
+### Beveiligingsmaatregelen
 
-### Testresultaten
+| Maatregel                 | Implementatie                   |
+| ------------------------- | ------------------------------- |
+| Wachtwoordbeveiliging     | ASP.NET Core Identity           |
+| Minimale wachtwoordlengte | 12 tekens                       |
+| Unieke e-mailadressen     | Ingeschakeld                    |
+| Account-lockout           | 5 mislukte pogingen, 15 minuten |
+| HttpOnly-cookie           | Ingeschakeld                    |
+| Secure-cookie             | Ingeschakeld                    |
+| SameSite                  | Lax                             |
+| Sessieduur                | 8 uur                           |
+| Sliding expiration        | Ingeschakeld                    |
+| Autorisatie               | Rollen en policies              |
+| Gevoelige configuratie    | .NET User Secrets               |
+| Admin-accountbescherming  | Backend- en frontendcontroles   |
+| CSRF-bescherming          | Gepland voor opdracht 6         |
 
-De tests zijn uitgevoerd met `dotnet test` op de solution.
+### Autorisatiepolicies
 
-Het laatste testresultaat van 28 november 2026:
+De rechten voor contentbeheer worden centraal vastgelegd met de policy `CanManageContent`.
 
-| Onderdeel                 |     Resultaat |
-| ------------------------- | ------------: |
-| Totaal aantal tests       |            44 |
-| Geslaagd                  |            44 |
-| Mislukt                   |             0 |
-| Overgeslagen              |             0 |
-| Testduur                  |  8,6 seconden |
-| Totale build- en testduur | 10,6 seconden |
-| Build                     |      Geslaagd |
+```csharp
+options.AddPolicy(AuthorizationPolicies.CanManageContent, policy =>
+    policy.RequireRole(AppRoles.Moderator, AppRoles.Admin));
+```
 
-Alle 44 tests zijn succesvol uitgevoerd.
+De beveiligde content-endpoints gebruiken:
 
-### Wat wordt getest?
+```csharp
+[Authorize(Policy = AuthorizationPolicies.CanManageContent)]
+```
 
-De CRUD-tests controleren onder andere:
+Hierdoor hoeft de autorisatielogica niet afzonderlijk in iedere controller te worden geïmplementeerd.
 
-- Beide GET-routes.
-- POST, PUT en DELETE.
-- Verzoeken met een onbekend ID.
-- POST-, PUT- en DELETE-verzoeken zonder aanmelding.
-- POST-verzoeken als Bezoeker met onvoldoende rechten.
-- Toegestane schrijfacties als Moderator en Admin.
-- Ongeldige invoer bij POST en PUT.
-- Het opslaan van gegevens na POST.
-- Het aanpassen van gegevens na PUT.
-- Het verwijderen van gegevens na DELETE.
+Accountsbeheer is uitsluitend beschikbaar voor gebruikers met de rol Admin.
 
-Bij POST wordt het aangemaakte record opnieuw opgehaald met GET om te controleren of het is opgeslagen.
+> [!IMPORTANT]
+> De frontend bepaalt welke navigatieonderdelen en beheerpagina's zichtbaar zijn. De backend is verantwoordelijk voor het daadwerkelijk afdwingen van de toegangsrechten.
 
-Bij PUT wordt het gewijzigde record opnieuw opgehaald om te controleren of de gegevens daadwerkelijk zijn aangepast.
+<details>
+<summary><strong>Authenticatiestroom</strong></summary>
 
-Bij DELETE wordt het verwijderde record opnieuw opgevraagd. De API moet daarna `404 Not Found` teruggeven.
+<br>
 
-### Testen van Moderator en Admin
+```mermaid
+sequenceDiagram
+    actor User as Gebruiker
+    participant React
+    participant API as AuthController
+    participant Identity
+    participant DB as SQL Server
 
-Voor het testen van de schrijfrechten gebruik ik geparametriseerde xUnit-tests.
+    User->>React: E-mail en wachtwoord
+    React->>API: POST /api/auth/login
+    API->>Identity: Inloggegevens controleren
+    Identity->>DB: Gebruiker ophalen
+    DB-->>Identity: Gebruikersgegevens
 
-Dezelfde test wordt uitgevoerd voor de rol Moderator en de rol Admin.
+    alt Geldige gegevens
+        Identity-->>API: Aanmelding geslaagd
+        API-->>React: 200 OK + cookie
+        React->>API: GET /api/auth/me
+        API-->>React: Gebruiker en rollen
+        React-->>User: Ingelogd
+    else Ongeldige gegevens
+        API-->>React: 401 Unauthorized
+        React-->>User: Foutmelding
+    end
+```
 
-Hiervoor gebruik ik `[Theory]` in combinatie met `[InlineData]`:
+React gebruikt AuthContext om de authenticatiestatus centraal bij te houden.
+
+Bij het openen van de applicatie wordt via `/api/auth/me` gecontroleerd of een geldige sessie beschikbaar is.
+
+Bij het uitloggen wordt de authenticatiecookie via de backend afgemeld.
+
+</details>
+
+---
+
+## Frontend
+
+De frontend is ontwikkeld als een Single Page Application met React en TypeScript.
+
+### Routing
+
+| Route              | Pagina               | Toegang          |
+| ------------------ | -------------------- | ---------------- |
+| `/`                | Homepage             | Openbaar         |
+| `/projects`        | Projectenoverzicht   | Openbaar         |
+| `/projects/:id`    | Projectdetails       | Openbaar         |
+| `/blogposts`       | Blogoverzicht        | Openbaar         |
+| `/blogposts/:id`   | Blogdetails          | Openbaar         |
+| `/about`           | Over mij             | Openbaar         |
+| `/login`           | Inloggen             | Openbaar         |
+| `/register`        | Registreren          | Openbaar         |
+| `/account`         | Mijn account         | Ingelogd         |
+| `/admin`           | Dashboard            | Moderator, Admin |
+| `/admin/projects`  | Projectenbeheer      | Moderator, Admin |
+| `/admin/blogposts` | Blogpostsbeheer      | Moderator, Admin |
+| `/admin/users`     | Accountsbeheer       | Admin            |
+| `*`                | Pagina niet gevonden | Openbaar         |
+
+### API-integratie
+
+De communicatie met de backend is ondergebracht in `frontend/src/api`.
+
+```text
+api/
+├── client.ts
+├── projectsApi.ts
+├── blogpostsApi.ts
+├── authApi.ts
+└── adminUsersApi.ts
+```
+
+De gedeelde API-client verwerkt HTTP-verzoeken en fouten.
+
+De afzonderlijke API-modules bevatten de functies voor hun eigen functionaliteit.
+
+Hierdoor blijft de requestlogica gescheiden van de React-componenten.
+
+### State management
+
+Ik gebruik de ingebouwde React Hooks voor het beheren van de applicatiestatus.
+
+| Hook         | Toepassing                                  |
+| ------------ | ------------------------------------------- |
+| `useState`   | Formulieren, gegevens, filters en meldingen |
+| `useEffect`  | Gegevens ophalen en effecten uitvoeren      |
+| `useContext` | Gedeelde authenticatiestatus                |
+
+Props worden gebruikt om gegevens tussen componenten door te geven.
+
+Voor de authenticatiestatus gebruik ik React Context, zodat deze beschikbaar is binnen verschillende onderdelen van de applicatie.
+
+### Gebruikerservaring
+
+Bij het ophalen en wijzigen van gegevens wordt rekening gehouden met:
+
+- Laadstatussen.
+- Lege resultaten.
+- API-fouten.
+- Ongeldige invoer.
+- Onbekende records.
+- Succesmeldingen.
+- Bevestigingen bij verwijderacties.
+
+Bij relevante gegevensverzoeken wordt AbortController gebruikt om requests te annuleren wanneer deze niet meer nodig zijn.
+
+### Styling
+
+De vormgeving bestaat uit globale CSS en CSS Modules.
+
+```text
+src/
+├── index.css
+├── App.css
+├── components/
+│   └── *.module.css
+└── pages/
+    └── *.module.css
+```
+
+Hierdoor blijven globale vormgeving en componentspecifieke styling gescheiden.
+
+### SEO
+
+Een afzonderlijke SEO-component beheert de paginatitels en metadata.
+
+De component ondersteunt descriptions, robots-instructies, Open Graph, Twitter-metadata en canonical URLs.
+
+Beveiligde beheerpagina's krijgen `noindex, nofollow`.
+
+Omdat de applicatie client-side rendering gebruikt, is volledige indexering van dynamische inhoud niet gegarandeerd.
+
+---
+
+## Testen
+
+<div align="center">
+
+| Backendtests | Frontend-autorisatie |   ESLint   | Productiebuild |
+| :----------: | :------------------: | :--------: | :------------: |
+| **44 / 44**  |     **16 / 16**      | **Passed** |   **Passed**   |
+
+</div>
+
+### Geautomatiseerde backendtests
+
+De backend wordt getest met xUnit en WebApplicationFactory.
+
+Hiermee worden HTTP-verzoeken uitgevoerd tegen een afzonderlijke testomgeving van de API.
+
+| Testklasse              | Testgevallen |  Resultaat   |
+| ----------------------- | -----------: | :----------: |
+| ProjectsControllerTests |           17 |   Geslaagd   |
+| BlogpostControllerTests |           17 |   Geslaagd   |
+| AuthControllerTests     |           10 |   Geslaagd   |
+| **Totaal**              |       **44** | **Geslaagd** |
+
+De bestaande tests zijn na de ontwikkeling van opdracht 5 opnieuw uitgevoerd.
+
+```text
+Totaal:       44
+Geslaagd:     44
+Mislukt:       0
+Overgeslagen:  0
+
+Testduur:     8,6 seconden
+Totale duur: 15,1 seconden
+```
+
+<details>
+<summary><strong>Teststrategie en testdekking</strong></summary>
+
+<br>
+
+De tests controleren onder andere:
+
+- CRUD-functionaliteit voor projecten en blogposts.
+- Registratie, login en logout.
+- Authenticatie en autorisatie.
+- Ongeldige invoer.
+- Niet-bestaande records.
+- Persistentie van CRUD-bewerkingen.
+
+De tests zijn opgebouwd volgens het Arrange, Act en Assert-principe.
+
+Bij het aanmaken van een record wordt met een aanvullend GET-verzoek gecontroleerd of het record daadwerkelijk is opgeslagen.
+
+Bij het wijzigen van een record worden de opgeslagen gegevens opnieuw gecontroleerd.
+
+Bij het verwijderen van een record wordt gecontroleerd of een volgend GET-verzoek `404 Not Found` teruggeeft.
+
+### Geparametriseerde tests
+
+Voor het testen van de schrijfrechten van Moderators en Admins gebruik ik Theory en InlineData.
 
 ```csharp
 [Theory]
@@ -743,160 +893,164 @@ Hiervoor gebruik ik `[Theory]` in combinatie met `[InlineData]`:
 [InlineData(AppRoles.Moderator)]
 ```
 
-De rol wordt als parameter meegegeven aan de testmethode en vervolgens gebruikt door de helper `LoginAsAsync`.
+Hierdoor wordt dezelfde test uitgevoerd voor beide rollen.
 
-Deze helper maakt een tijdelijke gebruiker aan met `UserManager`, kent de gekozen rol toe en logt vervolgens in via de echte loginroute van de API.
+| Testmethode                            | Admin | Moderator |
+| -------------------------------------- | ----- | --------- |
+| Post_AuthorizedRole_ReturnsCreated     | 201   | 201       |
+| Put_AuthorizedRole_ReturnsNoContent    | 204   | 204       |
+| Delete_AuthorizedRole_ReturnsNoContent | 204   | 204       |
 
-De volgende testmethodes worden voor beide rollen uitgevoerd:
+Deze tests zijn aanwezig voor zowel projecten als blogposts.
 
-| Testmethode                              | Admin          | Moderator      |
-| ---------------------------------------- | -------------- | -------------- |
-| `Post_AuthorizedRole_ReturnsCreated`     | 201 Created    | 201 Created    |
-| `Put_AuthorizedRole_ReturnsNoContent`    | 204 No Content | 204 No Content |
-| `Delete_AuthorizedRole_ReturnsNoContent` | 204 No Content | 204 No Content |
+Hierdoor is het aantal automatische tests uitgebreid van 38 naar 44.
 
-Deze drie testmethodes staan zowel in de testklasse voor Projects als in de testklasse voor Blogposts.
+</details>
 
-Door gebruik te maken van `[Theory]` hoef ik dezelfde testcode niet voor iedere rol opnieuw te schrijven.
+<details>
+<summary><strong>Testdatabase configureren en tests uitvoeren</strong></summary>
 
-Hierdoor is het aantal testgevallen uitgebreid van 38 naar 44.
+<br>
 
-### Authenticatietests
-
-De authenticatietests controleren:
-
-- Registratie met geldige gegevens.
-- Registratie met ongeldige gegevens.
-- Registratie met een bestaand e-mailadres.
-- Inloggen met juiste en verkeerde gegevens.
-- Inloggen met een onbekende gebruiker.
-- `/me` met en zonder aanmelding.
-- Uitloggen en de toegang daarna.
-
-Bij een geslaagde registratie wordt ook gecontroleerd of de gebruiker daadwerkelijk bestaat en de standaardrol Bezoeker heeft gekregen.
-
-### Arrange, Act en Assert
-
-Ik gebruik het AAA-principe om de tests overzichtelijk te houden.
-
-- **Arrange:** testgegevens en benodigde onderdelen voorbereiden.
-- **Act:** de actie uitvoeren, bijvoorbeeld een HTTP-request.
-- **Assert:** controleren of de response en het resultaat kloppen.
-
-Deze onderdelen zijn in de tests herkenbaar met `// Arrange`, `// Act` en `// Assert`.
-
-### Aparte testdatabase
-
-De tests gebruiken een afzonderlijke SQL Server-database:
+De integratietests gebruiken een afzonderlijke SQL Server-database:
 
 `PortfolioWPFW_Test`
 
-Hierdoor worden de gewone gegevens van de API niet gebruikt voor de tests.
+Hierdoor worden de normale portfoliogegevens niet gebruikt tijdens de tests.
 
-De testconnectionstring wordt opgeslagen in .NET User Secrets onder:
-
-`ConnectionStrings:TestConnection`
-
-Stel deze in vanuit de map `backend/PortfolioWPFWApi`:
+Configureer vanuit `backend/PortfolioWPFWApi` de testconnectionstring:
 
 ```powershell
 dotnet user-secrets set "ConnectionStrings:TestConnection" "<JOUW_TEST_CONNECTIONSTRING>"
 ```
 
-De testconnectionstring moet verwijzen naar de database `PortfolioWPFW_Test`.
-
-De testdatabase moet vooraf bestaan en de benodigde EF Core-migrations bevatten.
-
-De migrations kunnen worden toegepast op de testdatabase met:
+Pas de migrations toe op de testdatabase:
 
 ```powershell
 dotnet ef database update --connection "<JOUW_TEST_CONNECTIONSTRING>"
 ```
 
-Gebruik hierbij de connectionstring van de testdatabase, niet die van de gewone ontwikkel-database.
+De ApiWebApplicationFactory controleert of daadwerkelijk de database PortfolioWPFW_Test wordt gebruikt.
 
-De `ApiWebApplicationFactory` gebruikt de testconnectionstring in plaats van de normale databaseverbinding.
-
-Er wordt gecontroleerd of de databasenaam daadwerkelijk `PortfolioWPFW_Test` is. Wanneer dit niet klopt, wordt de testconfiguratie gestopt.
-
-De tests maken eigen testgegevens aan en verwijderen deze na afloop.
-
-Voor testprojecten en testblogposts wordt een unieke prefix gebruikt. Ook worden tijdelijke gebruikersaccounts aangemaakt voor de authenticatie- en autorisatietests.
-
-Hierdoor kunnen de testgegevens na afloop worden herkend en verwijderd.
-
-### Tests uitvoeren
-
-Stop eerst de handmatig gestarte API wanneer deze nog draait.
-
-De integratietests starten zelf een testomgeving via `WebApplicationFactory`. Het is daarom niet nodig om de API vooraf handmatig te starten.
-
-Voer vanuit de hoofdmap van de repository uit:
+Voer vanuit de hoofdmap van de repository de tests uit:
 
 ```powershell
-dotnet test backend/PortfolioWPFWApi.sln
+dotnet test backend/Tests
 ```
 
-Wanneer je al in de map `backend` staat, gebruik je:
+Het is niet nodig om de API vooraf handmatig te starten. WebApplicationFactory start zelf de benodigde testomgeving.
+
+</details>
+
+### Handmatige functionele tests
+
+| Functionaliteit                                      |        Resultaat        |
+| ---------------------------------------------------- | :---------------------: |
+| Projecten ophalen, aanmaken, wijzigen en verwijderen |        Geslaagd         |
+| Blogposts ophalen, aanmaken, wijzigen en verwijderen |        Geslaagd         |
+| Gebruikers zoeken en filteren                        |        Geslaagd         |
+| Accounts blokkeren en deblokkeren                    |        Geslaagd         |
+| Login met geblokkeerd account weigeren               |        Geslaagd         |
+| Gebruikersrollen wijzigen                            |        Geslaagd         |
+| Accounts verwijderen                                 |        Geslaagd         |
+| Wijzigingen behouden na vernieuwen                   |        Geslaagd         |
+| Frontend-autorisatie                                 |     16/16 geslaagd      |
+| Aanvullende API-autorisatie                          | Handmatig gecontroleerd |
+
+De nieuwe accountsbeheerfunctionaliteit is handmatig getest. Deze functionaliteit heeft nog geen afzonderlijke volledige automatische integratietestdekking.
+
+<details>
+<summary><strong>Autorisatiecontroles</strong></summary>
+
+<br>
+
+| Situatie                     | Verwachte HTTP-status |
+| ---------------------------- | --------------------- |
+| Publieke projecten ophalen   | 200 OK                |
+| Publieke blogposts ophalen   | 200 OK                |
+| Accountgegevens zonder login | 401 Unauthorized      |
+| Accountsbeheer zonder login  | 401 Unauthorized      |
+| Accountsbeheer als Bezoeker  | 403 Forbidden         |
+| Accountsbeheer als Moderator | 403 Forbidden         |
+| Accountsbeheer als Admin     | 200 OK                |
+| Uitloggen                    | 204 No Content        |
+| Accountgegevens na logout    | 401 Unauthorized      |
+
+De frontend-autorisatie is daarnaast gecontroleerd door met verschillende gebruikersrollen de beveiligde routes rechtstreeks te openen.
+
+</details>
+
+### Frontend-build
+
+De frontend is gecontroleerd met ESLint en TypeScript en vervolgens gebundeld met Vite.
 
 ```powershell
-dotnet test PortfolioWPFWApi.sln
+npm run lint
+npm run build
 ```
 
-Wanneer je in de map `backend/PortfolioWPFWApi` staat, gebruik je:
+| Onderdeel         | Resultaat |
+| ----------------- | --------: |
+| ESLint            |  Geslaagd |
+| TypeScript        |  Geslaagd |
+| Vite-build        |  Geslaagd |
+| Verwerkte modules |        69 |
+| Buildtijd         |    267 ms |
+| JavaScript        | 317,81 kB |
+| JavaScript gzip   |  94,70 kB |
+| CSS               |  34,82 kB |
+| CSS gzip          |   6,10 kB |
 
-```powershell
-dotnet test ..\PortfolioWPFWApi.sln
+<details>
+<summary><strong>Volledige build-output</strong></summary>
+
+<br>
+
+```text
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.8 building client environment for production...
+✓ 69 modules transformed.
+computing gzip size...
+dist/index.html                   1.61 kB │ gzip:  0.58 kB
+dist/assets/index-B2k41CK5.css   34.82 kB │ gzip:  6.10 kB
+dist/assets/index-DZ-XA5Ce.js   317.81 kB │ gzip: 94.70 kB
+
+✓ built in 267ms
 ```
 
-De tests kunnen ook vanuit JetBrains Rider worden uitgevoerd.
+</details>
 
 ---
 
 ## Code coverage
 
-Voor het meten van de code coverage gebruik ik `coverlet.collector`.
+Voor het meten van backend-codecoverage gebruik ik Coverlet en Cobertura.
 
-Tijdens het uitvoeren van de 44 xUnit-tests heb ik een coverage-rapport gegenereerd.
+De onderstaande resultaten zijn afkomstig van de coverage-meting van opdracht 4 op 28 november 2026.
 
-Vanuit de map `backend` kan dit met:
+| Onderdeel                       | Line coverage |
+| ------------------------------- | ------------: |
+| ProjectsController              |          100% |
+| BlogpostsController             |          100% |
+| ProjectService                  |          100% |
+| BlogpostService                 |          100% |
+| AuthController                  |        89,66% |
+| Program.cs                      |        89,55% |
+| Totale API inclusief migrations |        29,43% |
+| Totale API exclusief migrations |        95,91% |
+| Branch coverage                 |        80,43% |
 
-```powershell
-dotnet test PortfolioWPFWApi.sln --collect:"XPlat Code Coverage"
-```
+> [!NOTE]
+> Dit betreft een historische meting van opdracht 4. De backend is tijdens opdracht 5 uitgebreid met accountsbeheer. De bovenstaande percentages zijn daarom niet representatief voor de volledige actuele backend.
 
-Vanuit de map `backend/PortfolioWPFWApi` kan dit met:
+<details>
+<summary><strong>Onderbouwing van de coverage-resultaten</strong></summary>
 
-```powershell
-dotnet test ..\PortfolioWPFWApi.sln --collect:"XPlat Code Coverage"
-```
+<br>
 
-Het rapport wordt opgeslagen onder `Tests/TestResults` als `coverage.cobertura.xml`.
-
-### Coverlet / Cobertura
-
-De coverage-meting van 28 november 2026, uitgevoerd met 44 tests, geeft de volgende resultaten:
-
-| Onderdeel                               | Line coverage |
-| --------------------------------------- | ------------: |
-| Totale API-code, inclusief migrations   |        29,43% |
-| API-code zonder gegenereerde migrations |        95,91% |
-| ProjectsController                      |          100% |
-| BlogpostsController                     |          100% |
-| ProjectService                          |          100% |
-| BlogpostService                         |          100% |
-| AuthController                          |        89,66% |
-| Program.cs                              |        89,55% |
-
-De totale branch coverage is **80,43%**.
-
-Hierbij zijn 37 van de 46 gemeten vertakkingen uitgevoerd.
-
-### Onderbouwing van de coverage
-
-De totale line coverage is relatief laag doordat de gegenereerde EF Core-migrations en de modelsnapshot worden meegenomen in de meting.
-
-Het rapport bevat:
+De gegenereerde Entity Framework Core-migrations en modelsnapshot hebben invloed op de totale line coverage.
 
 | Onderdeel                                | Regels |
 | ---------------------------------------- | -----: |
@@ -905,119 +1059,192 @@ Het rapport bevat:
 | Gegenereerde migrations en modelsnapshot |    883 |
 | Overige uitvoerbare regels               |    391 |
 
-De gegenereerde migrations worden tijdens de HTTP-tests niet uitgevoerd, omdat ik gebruikmaak van een bestaande testdatabase waarop de migrations al moeten zijn toegepast.
+De migrations worden tijdens de bestaande integratietests niet uitgevoerd, omdat de testdatabase vooraf wordt ingericht.
 
-Wanneer ik de gegenereerde bestanden buiten de berekening laat, komt de line coverage uit op:
+Wanneer de gegenereerde bestanden buiten de berekening worden gelaten:
 
 ```text
 375 / 391 × 100 = 95,91%
 ```
 
-Dit percentage is herberekend op basis van het Cobertura-rapport. Het is dus geen resultaat van een afzonderlijke Coverlet-run met filtering.
+Dit percentage is herberekend op basis van het Cobertura-rapport en is geen afzonderlijke gefilterde Coverlet-meting.
 
-De controllers en services voor Projects en Blogposts hebben allemaal 100% line coverage.
+### Uitbreiding van 38 naar 44 tests
 
-Dat betekent dat alle uitvoerbare regels in deze onderdelen tijdens de tests zijn geraakt. Het betekent niet automatisch dat iedere mogelijke invoer of situatie is getest.
-
-Daarom controleren de tests ook statuscodes, responsegegevens en het effect van CRUD-bewerkingen.
-
-### Vergelijking van de coverage
-
-Na het toevoegen van de Moderator-tests is het aantal testgevallen uitgebreid van 38 naar 44.
-
-| Onderdeel                          | Eerdere meting | Laatste meting |
-| ---------------------------------- | -------------: | -------------: |
-| Aantal tests                       |             38 |             44 |
-| Totale line coverage               |         29,43% |         29,43% |
-| Line coverage exclusief migrations |         95,91% |         95,91% |
-| Branch coverage                    |         80,43% |         80,43% |
+| Onderdeel                          | 38 tests | 44 tests |
+| ---------------------------------- | -------: | -------: |
+| Totale line coverage               |   29,43% |   29,43% |
+| Line coverage exclusief migrations |   95,91% |   95,91% |
+| Branch coverage                    |   80,43% |   80,43% |
 
 De percentages zijn gelijk gebleven doordat de nieuwe Moderator-tests dezelfde controller- en servicelogica uitvoeren als de bestaande Admin-tests.
 
-De nieuwe tests controleren wel een extra autorisatiesituatie. Hierdoor wordt nu voor beide rollen automatisch gecontroleerd of POST, PUT en DELETE zijn toegestaan.
+De tests controleren wel aanvullende autorisatiesituaties.
 
-Dit laat zien dat het toevoegen van extra tests niet altijd betekent dat het coveragepercentage stijgt. Tests kunnen ook nuttig zijn doordat ze verschillende gebruikersrollen en situaties controleren.
+Een hoger aantal tests hoeft daarom niet automatisch tot een hoger coveragepercentage te leiden.
 
-### JetBrains Rider Test Coverage
+### JetBrains Rider
 
-Naast Coverlet heb ik eerder de ingebouwde .NET Test Coverage van JetBrains Rider gebruikt.
+Bij een eerdere meting met JetBrains Rider zijn de volgende resultaten gemeten:
 
-Deze eerdere meting, uitgevoerd voordat de zes Moderator-testgevallen werden toegevoegd, gaf de volgende resultaten:
+| Onderdeel                    | Coverage |
+| ---------------------------- | -------: |
+| Totaal inclusief testproject |      66% |
+| API-project                  |      49% |
+| Controllers                  |      93% |
+| Services                     |     100% |
+| DTO's                        |     100% |
+| Data                         |     100% |
+| Models                       |      93% |
+| Program.cs                   |      90% |
+| Testproject                  |      97% |
+| Migrations                   |       0% |
 
-| Onderdeel                     | Coverage |
-| ----------------------------- | -------: |
-| Totaal, inclusief testproject |      66% |
-| API-project                   |      49% |
-| Controllers                   |      93% |
-| Services                      |     100% |
-| DTO's                         |     100% |
-| Data                          |     100% |
-| Models                        |      93% |
-| Program.cs                    |      90% |
-| Testproject                   |      97% |
-| Migrations                    |       0% |
+De resultaten van Rider en Cobertura zijn niet rechtstreeks vergelijkbaar, omdat de gebruikte coverage-methodes en meegenomen onderdelen verschillen.
 
-De percentages van Rider zijn niet direct vergelijkbaar met die van Cobertura. Rider toont statement coverage en neemt in deze weergave ook het testproject mee. Cobertura rapporteert onder andere line coverage en branch coverage.
+### Coverage opnieuw uitvoeren
 
-De meest recente coverage-meting is uitgevoerd met Coverlet en bevat alle 44 tests.
+```powershell
+dotnet test backend/Tests --collect:"XPlat Code Coverage"
+```
 
-### Conclusie van de tests
+Het Cobertura-rapport wordt opgeslagen onder:
 
-Alle 44 xUnit-tests zijn geslaagd.
+`backend/Tests/TestResults`
 
-De tests controleren de CRUD-routes, authenticatie, autorisatie, ongeldige invoer en het effect van databasebewerkingen.
-
-Zowel Moderator als Admin worden getest op het aanmaken, wijzigen en verwijderen van projecten en blogposts.
-
-Daarnaast wordt gecontroleerd of anonieme gebruikers worden geweigerd bij schrijfacties en of een Bezoeker onvoldoende rechten heeft om een record aan te maken.
-
-Met de coverage-rapporten kan ik onderbouwen welke onderdelen van de API worden uitgevoerd tijdens de tests en waarom de totale coverage lager is dan de dekking van de controllers en services.
-
-De coverage geeft inzicht in welke code wordt uitgevoerd, maar is geen garantie dat alle mogelijke situaties zijn getest.
+</details>
 
 ---
 
-## Verdere ontwikkeling
+## Roadmap
 
-De backend is bedoeld om later gekoppeld te worden aan mijn portfoliowebsite.
+### Backend & database
 
-De volgende onderdelen kunnen nog worden toegevoegd:
+- [x] REST API voor projecten en blogposts
+- [x] Entity Framework Core
+- [x] SQL Server
+- [x] DTO's en services
+- [x] Invoervalidatie
+- [x] Swagger-documentatie
 
-- Blogreacties met moderatiemogelijkheden.
-- Een beveiligde beheerroute voor het toekennen van rollen.
-- Aanvullende tests voor geweigerde PUT- en DELETE-verzoeken als Bezoeker.
-- Bescherming tegen CSRF-aanvallen bij cookie-gebaseerde schrijfacties.
-- De koppeling met de React-frontend.
-- Aanvullende CORS- en cookieconfiguratie wanneer de frontend vanaf een andere origin draait.
-- Pagination voor grotere hoeveelheden gegevens.
+### Authenticatie & testen
 
-De huidige opdracht richt zich op de backend. De React-frontend en deployment zijn nog niet uitgewerkt.
+- [x] ASP.NET Core Identity
+- [x] Registratie, login en logout
+- [x] Cookie-authenticatie
+- [x] Rollen en autorisatiepolicies
+- [x] Afzonderlijke testdatabase
+- [x] 44 automatische backendtests
+
+### React & CMS
+
+- [x] React en TypeScript
+- [x] Client-side routing
+- [x] Publieke portfoliowebsite
+- [x] API-integratie
+- [x] Authenticatiecontext
+- [x] Teun. Control
+- [x] Projectenbeheer
+- [x] Blogpostsbeheer
+- [x] Accountsbeheer
+- [x] SEO en paginametadata
+- [x] Handmatige functionele tests
+- [x] Productiebuild
+
+### Containerisatie & deployment
+
+- [ ] Backend Dockerfile
+- [ ] Frontend Dockerfile
+- [ ] Docker Compose
+- [ ] Persistente databaseopslag
+- [ ] CSRF-bescherming
+- [ ] GitHub Actions
+- [ ] Automatische verificatie en image-builds
+- [ ] Azure Container Registry
+- [ ] Azure-deployment
+- [ ] Beheerde SQL-database
+- [ ] HTTPS en productieconfiguratie
+- [ ] Verificatie van de live applicatie
+- [ ] Tweede deployment met behoud van gegevens
+
+### Toekomstige uitbreidingen
+
+- [ ] Blogreacties en moderatie
+- [ ] Automatische accountsbeheertests
+- [ ] Uitgebreidere sessiecontroles
+- [ ] Pagination
+- [ ] Aanvullende toegankelijkheidscontroles
+- [ ] Monitoring en logging
 
 ---
 
-## Documentatie en bronnen
+## Documentatie & bronnen
 
-### Projectdocumentatie
+<details>
+<summary><strong>Frontend</strong></summary>
 
-- [GitHub-repository](https://github.com/TeunHSytrius/PortfolioWPFWApi)
-- [Portfoliowebsite](https://github.com/TeunHSytrius/TeunHSytrius.github.io)
-- [xUnit-testproject](backend/Tests)
+<br>
 
-### Technische documentatie
+- [React](https://react.dev/)
+- [React Hooks](https://react.dev/reference/react)
+- [TypeScript](https://www.typescriptlang.org/docs/)
+- [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/)
+- [MDN Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
+- [MDN AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController)
+- [ESLint](https://eslint.org/)
+
+</details>
+
+<details>
+<summary><strong>Backend en database</strong></summary>
+
+<br>
 
 - [ASP.NET Core Web API](https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0)
 - [Entity Framework Core](https://learn.microsoft.com/en-us/ef/core/)
 - [EF Core Migrations](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
 - [ASP.NET Core Identity](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?view=aspnetcore-10.0)
-- [Identity API authorization](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization?view=aspnetcore-10.0)
 - [Role-based authorization](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-10.0)
 - [.NET User Secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets?view=aspnetcore-10.0)
-- [xUnit en dotnet test](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-csharp-with-xunit)
+- [xUnit](https://xunit.net/)
+- [Coverlet](https://github.com/coverlet-coverage/coverlet)
+
+</details>
+
+<details>
+<summary><strong>Onderwijsmateriaal WPFW</strong></summary>
+
+<br>
+
+| Les    | Onderwerp                      |
+| ------ | ------------------------------ |
+| 1      | Webfundamentals en standaarden |
+| 2      | HTML en CSS                    |
+| 3      | JavaScript en de DOM           |
+| 4      | JavaScript, Fetch en REST      |
+| 5      | ASP.NET Core Web API           |
+| 6      | Vervolg ASP.NET Core Web API   |
+| 7 & 8  | Identity en backendtesten      |
+| 9 & 10 | React                          |
+
+</details>
 
 ---
 
-**PortfolioWPFWApi**
+<div align="center">
 
-HBO-ICT Software Engineering · De Haagse Hogeschool
+### Teun Hanssen
 
-Webprogrammeren Frameworks (WPFW)
+**Software Engineering Student & Full-stack Developer**
+
+HBO-ICT · De Haagse Hogeschool
+
+Webprogrammeren Frameworks · 2026–2027
+
+[![GitHub](https://img.shields.io/badge/GitHub-TeunHSytrius-181717?style=for-the-badge&logo=github)](https://github.com/TeunHSytrius)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Oorspronkelijke_website-E58A32?style=for-the-badge)](https://teunhsytrius.github.io/)
+
+<sub>Designed and developed by Teun Hanssen.</sub>
+
+</div>

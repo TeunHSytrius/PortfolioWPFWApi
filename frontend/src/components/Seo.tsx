@@ -43,6 +43,26 @@ const metadata: Record<string, PageMetadata> = {
     description: "Beheer je accountgegevens.",
     noIndex: true,
   },
+  "/admin": {
+    title: "Dashboard | Teun. Control",
+    description: "Beheer het portfolio.",
+    noIndex: true,
+  },
+  "/admin/projects": {
+    title: "Projectenbeheer | Teun. Control",
+    description: "Beheer projecten en projectinformatie.",
+    noIndex: true,
+  },
+  "/admin/blogposts": {
+    title: "Blogpostsbeheer | Teun. Control",
+    description: "Beheer blogposts en publicaties.",
+    noIndex: true,
+  },
+  "/admin/users": {
+    title: "Accountsbeheer | Teun. Control",
+    description: "Beheer gebruikers, rollen en accountstatussen.",
+    noIndex: true,
+  },
 };
 
 const detailMetadata: PageMetadata[] = [
