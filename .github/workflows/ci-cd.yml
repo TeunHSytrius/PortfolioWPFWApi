@@ -1,0 +1,151 @@
+name: Portfolio WPFW CI en CD
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  RESOURCE_GROUP: rg-portfoliowpfw
+  ACR_NAME: acrportfoliowpfwteun
+  API_APP: ca-portfolio-api
+  WEB_APP: ca-portfolio-web
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "CiOnly_TestPassword2026!"
+          MSSQL_PID: Developer
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CiOnly_TestPassword2026!' -C -Q 'SELECT 1' -b"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 15
+          --health-start-period 30s
+
+    env:
+      ConnectionStrings__TestConnection: "Server=127.0.0.1,1433;Database=PortfolioWPFW_Test;User Id=sa;Password=CiOnly_TestPassword2026!;TrustServerCertificate=True;"
+      ConnectionStrings__DefaultConnection: "Server=127.0.0.1,1433;Database=PortfolioWPFW_Test;User Id=sa;Password=CiOnly_TestPassword2026!;TrustServerCertificate=True;"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: EF Core installeren
+        run: dotnet tool install --global dotnet-ef --version 10.0.14
+
+      - name: Testdatabase migreren
+        run: |
+          dotnet ef database update \
+            --project backend/PortfolioWPFWApi/PortfolioWPFWApi.csproj \
+            --connection "$ConnectionStrings__TestConnection"
+
+      - name: Backendtests
+        run: dotnet test backend/Tests --configuration Release
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: React-productiebuild
+        working-directory: frontend
+        run: npm run build
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Aanmelden bij ACR
+        run: |
+          az acr login --name "$ACR_NAME"
+
+          ACR_LOGIN_SERVER=$(az acr show \
+            --name "$ACR_NAME" \
+            --query loginServer -o tsv)
+
+          echo "ACR_LOGIN_SERVER=$ACR_LOGIN_SERVER" >> "$GITHUB_ENV"
+
+      - name: Backend-image bouwen en publiceren
+        run: |
+          docker build \
+            -f backend/Dockerfile \
+            -t "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA" .
+
+          docker push "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA"
+
+      - name: Frontend-image bouwen en publiceren
+        run: |
+          docker build \
+            -f frontend/Dockerfile \
+            --target azure \
+            -t "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA" .
+
+          docker push "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA"
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Registry-adres ophalen
+        run: |
+          ACR_LOGIN_SERVER=$(az acr show \
+            --name "$ACR_NAME" \
+            --query loginServer -o tsv)
+
+          echo "ACR_LOGIN_SERVER=$ACR_LOGIN_SERVER" >> "$GITHUB_ENV"
+
+      - name: Nieuwe API-versie
+        run: |
+          az containerapp update \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$API_APP" \
+            --image "$ACR_LOGIN_SERVER/portfolio-api:$GITHUB_SHA" \
+            --min-replicas 1 \
+            --max-replicas 1
+
+      - name: Nieuwe frontend-versie
+        run: |
+          az containerapp update \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$WEB_APP" \
+            --image "$ACR_LOGIN_SERVER/portfolio-web:$GITHUB_SHA" \
+            --min-replicas 1 \
+            --max-replicas 1
