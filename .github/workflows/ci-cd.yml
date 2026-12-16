@@ -13,8 +13,8 @@ permissions:
 env:
   RESOURCE_GROUP: rg-portfoliowpfw
   ACR_NAME: acrportfoliowpfwteun
-  API_APP: ca-portfolio-api
-  WEB_APP: ca-portfolio-web
+  API_APP: ca-portfolio-api-v2
+  WEB_APP: ca-portfolio-web-v2
 
 jobs:
   verify:
