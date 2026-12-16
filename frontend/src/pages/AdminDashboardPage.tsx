@@ -87,7 +87,7 @@ function AdminDashboardPage() {
           <span>OVERZICHT</span>
           <h2>Alles op één plek.</h2>
           <p>
-            Hier beheer je de inhoud van je portfolio. De statistieken worden
+            Hier beheer ik de inhoud van mijn portfolio. De statistieken worden
             rechtstreeks uit de API opgehaald.
           </p>
         </div>
