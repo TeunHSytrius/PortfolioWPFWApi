@@ -17,7 +17,7 @@ function Footer() {
           <a href="mailto:contact@example.com">Contact</a>
         </div>
 
-        <span>Gemaakt door Teun.</span>
+        <span>Gemaakt door Teun | Versie 2.0</span>
       </div>
     </footer>
   );
