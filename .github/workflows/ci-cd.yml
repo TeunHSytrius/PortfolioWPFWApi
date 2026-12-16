@@ -50,6 +50,9 @@ jobs:
       - name: EF Core installeren
         run: dotnet tool install --global dotnet-ef --version 10.0.14
 
+      - name: Backend dependencies herstellen
+        run: dotnet restore backend/PortfolioWPFWApi/PortfolioWPFWApi.csproj
+
       - name: Testdatabase migreren
         run: |
           dotnet ef database update \
